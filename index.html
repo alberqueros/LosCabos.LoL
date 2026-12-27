@@ -64,6 +64,11 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background:
@@ -76,11 +81,11 @@
       min-height: 100vh;
     }
 
-    /* Header sticky de ancho completo con contenedor interno */
     header {
       position: sticky;
       top: 0;
       z-index: 60;
+      width: 100%;
       background: rgba(7, 13, 25, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -88,20 +93,23 @@
     }
 
     .header-inner {
+      width: 100%;
       max-width: 1140px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
+      min-width: 0;
     }
 
     .logo {
-      font-size: 1.24rem;
+      font-size: 1.16rem;
       font-weight: 900;
       letter-spacing: -0.5px;
       white-space: nowrap;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .logo span { color: var(--cyan); }
@@ -111,7 +119,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Menú de navegación en escritorio (oculto en móvil) */
     .desktop-nav {
       display: none;
       align-items: center;
@@ -144,7 +151,8 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .fx-pill-btn {
@@ -152,8 +160,8 @@
       color: #eafff5;
       border: 1.5px solid var(--green);
       border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.74rem;
+      padding: 6px 9px;
+      font-size: 0.7rem;
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
@@ -164,7 +172,6 @@
       transition: transform 0.15s ease;
     }
 
-    .fx-pill-btn:hover { background: rgba(34, 229, 139, 0.3); }
     .fx-pill-btn:active { transform: scale(0.94); }
 
     .lang-btn {
@@ -172,14 +179,13 @@
       color: #ffffff;
       border: 1.5px solid var(--cyan);
       border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 0.74rem;
+      padding: 6px 9px;
+      font-size: 0.7rem;
       font-weight: 900;
       cursor: pointer;
       transition: transform 0.15s ease;
     }
 
-    .lang-btn:hover { background: rgba(0, 240, 210, 0.28); }
     .lang-btn:active { transform: scale(0.94); }
 
     .pill-promote {
@@ -187,8 +193,8 @@
       color: #070d19;
       border: none;
       border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 0.74rem;
+      padding: 7px 10px;
+      font-size: 0.7rem;
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
@@ -196,21 +202,21 @@
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .pill-promote:hover { filter: brightness(1.08); }
     .pill-promote:active { transform: scale(0.94); }
 
-    /* Contenedor principal centrado */
     .page-wrap {
+      width: 100%;
       max-width: 1140px;
       margin: 0 auto;
     }
 
     .hero-h1 {
+      width: 100%;
       padding: 14px 16px 4px;
     }
 
     .hero-h1 h1 {
-      font-size: 1.26rem;
+      font-size: 1.24rem;
       font-weight: 900;
       letter-spacing: -0.3px;
       line-height: 1.2;
@@ -270,7 +276,7 @@
     .stories::-webkit-scrollbar { display: none; }
 
     .story {
-      flex: 0 0 76px;
+      flex: 0 0 74px;
       text-align: center;
       cursor: pointer;
       transition: transform 0.15s ease;
@@ -280,8 +286,8 @@
     .story:active { transform: scale(0.92); }
 
     .story-ring {
-      width: 64px;
-      height: 64px;
+      width: 62px;
+      height: 62px;
       margin: 0 auto 6px;
       border-radius: 50%;
       padding: 3px;
@@ -300,13 +306,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       border: 2px solid var(--bg);
     }
 
     .story span {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 800;
       color: #ffffff;
       white-space: nowrap;
@@ -314,12 +320,15 @@
       text-overflow: ellipsis;
     }
 
-    /* Layout principal: 1 columna en móvil, 2 columnas en PC */
     .main-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 18px;
       align-items: start;
+    }
+
+    .feed-col, .sidebar-col {
+      min-width: 0;
     }
 
     .controls {
@@ -330,7 +339,7 @@
 
     .zone-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       background: var(--surface);
       padding: 4px;
       border-radius: 12px;
@@ -343,13 +352,11 @@
       color: var(--muted);
       padding: 8px 6px;
       border-radius: 9px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .zone-btn:hover { color: #ffffff; }
     .zone-btn.active {
       background: var(--cyan);
       color: #070d19;
@@ -388,10 +395,7 @@
       font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
-    .chip:hover { border-color: rgba(0, 240, 210, 0.5); }
 
     .chip.active {
       background: var(--cyan);
@@ -412,7 +416,7 @@
 
     .feed {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
       padding: 0 16px 10px;
     }
@@ -425,6 +429,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
       transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -472,7 +477,6 @@
       flex-shrink: 0;
     }
 
-    .fav-btn:hover { background: rgba(255, 255, 255, 0.2); }
     .fav-btn.saved {
       background: rgba(255, 200, 87, 0.26);
       border-color: var(--yellow);
@@ -504,11 +508,7 @@
       cursor: pointer;
       text-align: center;
       text-decoration: none;
-      transition: filter 0.15s ease, transform 0.15s ease;
     }
-
-    .btn-action:hover { filter: brightness(1.07); }
-    .btn-action:active { transform: scale(0.97); }
 
     .btn-vote {
       flex: 0 0 auto;
@@ -527,11 +527,7 @@
     .btn-primary { background: var(--green); color: #052018; }
     .btn-vip { background: linear-gradient(135deg, var(--coral), var(--amber)); color: #070d19; }
 
-    /* Columna derecha en escritorio */
-    .sidebar-col {
-      display: grid;
-      gap: 16px;
-    }
+    .sidebar-col { display: grid; gap: 16px; }
 
     .tools-card {
       margin: 0 16px;
@@ -705,8 +701,6 @@
       gap: 5px;
     }
 
-    .btn-mini:hover { background: rgba(255, 255, 255, 0.22); }
-
     .safe-card {
       margin: 0 16px;
       background: linear-gradient(145deg, #0c2220, #0f1a2e);
@@ -797,7 +791,6 @@
       color: var(--muted);
     }
 
-    /* Bottom Nav para móvil */
     .nav {
       position: fixed;
       bottom: 0;
@@ -869,7 +862,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Modals: bottom-sheet en móvil, ventana centrada en PC */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -914,83 +906,37 @@
 
     .hidden { display: none; }
 
-    /* ==========================================================
-       ADAPTACIÓN A TABLET Y COMPUTADORA (>= 840px)
-       ========================================================== */
     @media (min-width: 840px) {
-      body {
-        padding-bottom: 32px;
-      }
-
-      /* Ocultar barra inferior móvil y mostrar menú en header */
-      .nav {
-        display: none;
-      }
-
-      .desktop-nav {
-        display: flex;
-      }
-
-      .toast {
-        bottom: 28px;
-      }
-
-      .hero-h1 {
-        padding: 22px 16px 6px;
-      }
-
-      .hero-h1 h1 {
-        font-size: 1.75rem;
-      }
-
-      .hero-h1 p {
-        font-size: 0.94rem;
-      }
-
-      /* Grid de 2 columnas: izquierda cartelera, derecha herramientas */
+      body { padding-bottom: 32px; }
+      .nav { display: none; }
+      .desktop-nav { display: flex; }
+      .toast { bottom: 28px; }
+      .hero-h1 { padding: 22px 16px 6px; }
+      .hero-h1 h1 { font-size: 1.75rem; }
+      .hero-h1 p { font-size: 0.94rem; }
       .main-grid {
         grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
         gap: 20px;
         padding: 4px 16px 0;
       }
-
-      .controls,
-      .chips,
-      .feed-header,
-      .feed {
+      .controls, .chips, .feed-header, .feed {
         padding-left: 0;
         padding-right: 0;
       }
-
       .controls {
         grid-template-columns: 1fr 1fr;
         align-items: center;
       }
-
-      /* Tarjetas en 2 columnas en pantallas grandes */
       .feed {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
       }
-
-      /* Sidebar derecha sticky */
       .sidebar-col {
         position: sticky;
         top: 74px;
       }
-
-      .tools-card,
-      .lol-box,
-      .safe-card {
-        margin: 0;
-      }
-
-      /* Modal centrado tipo diálogo en escritorio */
-      .modal-bg {
-        align-items: center;
-        padding: 20px;
-      }
-
+      .tools-card, .lol-box, .safe-card { margin: 0; }
+      .modal-bg { align-items: center; padding: 20px; }
       .modal {
         max-width: 440px;
         border-radius: 20px;
@@ -1006,7 +952,6 @@
     <div class="header-inner">
       <div class="logo" onclick="navSelect('todos')">loscabos<span>.</span><b>lol</b></div>
 
-      <!-- Menú visible en computadora -->
       <nav class="desktop-nav" id="desktopNav" aria-label="Categorías principales">
         <button class="active" data-nav="todos" onclick="navSelect('todos', this)" id="dnTop">🔥 Top</button>
         <button data-nav="nightlife" onclick="navSelect('nightlife', this)" id="dnNight">🍸 Antros</button>
@@ -1064,7 +1009,6 @@
       </div>
     </div>
 
-    <!-- CONTENIDO PRINCIPAL: CARTELERA + BARRA LATERAL EN PC -->
     <div class="main-grid">
       <div class="feed-col">
         <div class="controls">
@@ -1093,7 +1037,6 @@
         <main class="feed" id="feed"></main>
       </div>
 
-      <!-- COLUMNA DERECHA EN PC: CALCULADORAS, HUMOR Y CABO SAFE -->
       <aside class="sidebar-col">
         <section class="tools-card" id="toolsSection">
           <div class="tool-tabs">
@@ -1222,7 +1165,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- Barra inferior exclusiva para móvil -->
   <nav class="nav" id="mobileNav">
     <button class="active" data-nav="todos" onclick="navSelect('todos', this)"><div class="n-ico">🔥</div><em id="nTop" style="font-style:normal">Top</em></button>
     <button data-nav="nightlife" onclick="navSelect('nightlife', this)"><div class="n-ico">🍸</div><em id="nNight" style="font-style:normal">Antros</em></button>
@@ -1231,7 +1173,6 @@
     <button data-nav="comedia" onclick="navSelect('comedia', this)"><div class="n-ico">🎤</div><em id="nComedy" style="font-style:normal">Comedia</em></button>
   </nav>
 
-  <!-- Modal Guestlist -->
   <div class="modal-bg" id="guestModal" onclick="if(event.target===this) closeModals()">
     <div class="modal">
       <h3 id="guestTitle">Guestlist / Info Rápida 🎟️</h3>
@@ -1244,7 +1185,6 @@
     </div>
   </div>
 
-  <!-- Modal Anuncio -->
   <div class="modal-bg" id="promoteModal" onclick="if(event.target===this) closeModals()">
     <div class="modal">
       <h3 id="promTitle">Publica tu Antro, Tour, Evento o Show 🚀</h3>
@@ -1336,6 +1276,15 @@
         desc: { es: "Comediantes locales e invitados tirando humor real sobre vivir y turistear en Los Cabos.", en: "Local and touring comics roasting life, tourists, and Cabo culture." },
         tip: { es: "¿Eres comediante o tienes foro? Toca '+ Anuncio' arriba.", en: "Are you a comic or venue? Tap '+ Ad' at the top." },
         ctaType: "vip"
+      },
+      {
+        id: "tacos-after", cat: "eventos", zone: "CSL", badgeClass: "b-event",
+        badge: { es: "After & Cruda", en: "Late Eats" },
+        title: "Ruta de Tacos Bajadores & Cruda",
+        info: { es: "🌮 10:00 PM – 4:00 AM · Centro CSL / SJC", en: "🌮 10:00 PM – 4:00 AM · CSL / SJC" },
+        desc: { es: "Paradas obligadas después del antro o al día siguiente para recuperar fuerzas sin salirte del presupuesto.", en: "Must-hit stops after clubs or the morning after to recharge without blowing the budget." },
+        tip: { es: "Tip local: Pregunta siempre el precio por orden antes de pedir extra.", en: "Local tip: Always confirm price per plate before ordering extra." },
+        ctaType: "normal"
       }
     ];
 
