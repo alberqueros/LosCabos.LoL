@@ -59,7 +59,7 @@
     }
 
     .logo {
-      font-size: 1.22rem;
+      font-size: 1.18rem;
       font-weight: 900;
       letter-spacing: -0.5px;
       white-space: nowrap;
@@ -79,12 +79,27 @@
       gap: 6px;
     }
 
+    .fx-pill-btn {
+      background: rgba(6, 214, 160, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(6, 214, 160, 0.45);
+      border-radius: 999px;
+      padding: 6px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
     .lang-btn {
       background: var(--surface-2);
       color: var(--cyan);
       border: 1px solid rgba(0, 229, 255, 0.35);
       border-radius: 999px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
@@ -95,8 +110,8 @@
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 7px 11px;
-      font-size: 0.73rem;
+      padding: 7px 10px;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -598,6 +613,9 @@
   <header>
     <div class="logo">loscabos<span>.</span><b>lol</b></div>
     <div class="header-actions">
+      <button class="fx-pill-btn" onclick="goToFx()" title="Ver calculadora del dólar">
+        💱 <span id="hdrFxVal">$18.00</span>
+      </button>
       <button id="langToggle" class="lang-btn" onclick="toggleLang()">EN</button>
       <button id="promoteBtn" class="pill-promote" onclick="openPromoteModal()">+ Anuncio</button>
     </div>
@@ -626,7 +644,7 @@
       <div class="story-ring"><div class="story-inner">🎧</div></div>
       <span>Pool Party</span>
     </div>
-    <div class="story" onclick="document.getElementById('toolsSection').scrollIntoView({behavior:'smooth'})">
+    <div class="story" onclick="goToFx()">
       <div class="story-ring"><div class="story-inner">💵</div></div>
       <span id="stFx">Dólar</span>
     </div>
@@ -670,7 +688,7 @@
       <div class="fx-head">
         <div>
           <h3 id="fxHeading">Semáforo del Dólar en Cabo</h3>
-          <small id="fxRefText">Ref. ideal hoy: <b>$19.85 MXN</b> (USD ↔ MXN)</small>
+          <small id="fxRefText">Ref. ideal: <b>$19.85</b> · Aceptable prom.: <b>$18.00 MXN</b></small>
         </div>
       </div>
       <div class="fx-grid">
@@ -680,13 +698,13 @@
         </div>
         <div>
           <label class="fx-label" for="fxRate" id="lblRate">¿A cuánto te lo toman?</label>
-          <input id="fxRate" class="fx-input" type="number" value="18.50" min="1" max="30" step="0.10" oninput="calcFX()" />
+          <input id="fxRate" class="fx-input" type="number" value="18.00" min="1" max="30" step="0.10" oninput="calcFX()" />
         </div>
       </div>
       <div class="fx-result">
         <div class="fx-row">
           <span id="lblGet">Recibes / te descuentan:</span>
-          <strong id="fxTotalMxn">$1,850 MXN</strong>
+          <strong id="fxTotalMxn">$1,800 MXN</strong>
         </div>
         <div class="fx-row sub">
           <span id="lblIdeal">Valor ideal ($19.85):</span>
@@ -694,7 +712,7 @@
         </div>
         <div class="fx-row sub">
           <span id="lblDiff">Diferencia:</span>
-          <span id="fxDiffMxn">-$135 MXN</span>
+          <span id="fxDiffMxn">-$185 MXN</span>
         </div>
       </div>
       <div id="fxVerdict" class="fx-verdict fx-good"></div>
@@ -786,6 +804,7 @@
   <script>
     const WA_NUMBER = "526241786652";
     const IDEAL_RATE = 19.85;
+    const ACCEPTABLE_AVG = 18.00;
 
     const data = [
       {
@@ -879,11 +898,18 @@
       votes: JSON.parse(localStorage.getItem("loscabos_votes") || "{}")
     };
 
+    function goToFx() {
+      switchTool("fx");
+      document.getElementById("fxRate").value = ACCEPTABLE_AVG.toFixed(2);
+      calcFX();
+      document.getElementById("toolsSection").scrollIntoView({ behavior: "smooth" });
+    }
+
     function toggleLang() {
       state.lang = state.lang === "es" ? "en" : "es";
       const en = state.lang === "en";
       document.getElementById("langToggle").textContent = en ? "ES" : "EN";
-      document.getElementById("promoteBtn").textContent = en ? "+ Ad / Event" : "+ Anuncio";
+      document.getElementById("promoteBtn").textContent = en ? "+ Ad" : "+ Anuncio";
       document.getElementById("storiesTitle").textContent = en ? "⚡ Trending today" : "⚡ Lo más movido hoy";
       document.getElementById("stNight").textContent = en ? "Clubs" : "Antros";
       document.getElementById("stTours").textContent = en ? "The Arch" : "El Arco";
@@ -900,6 +926,7 @@
       document.getElementById("tabFx").textContent = en ? "💵 Dollar Check" : "💵 Semáforo Dólar";
       document.getElementById("tabTip").textContent = en ? "🧾 Tip / Split" : "🧾 Propinas / Cuenta";
       document.getElementById("fxHeading").textContent = en ? "Cabo Dollar Rate Check" : "Semáforo del Dólar en Cabo";
+      document.getElementById("fxRefText").innerHTML = en ? "Ideal: <b>$19.85</b> · Fair avg: <b>$18.00 MXN</b>" : "Ref. ideal: <b>$19.85</b> · Aceptable prom.: <b>$18.00 MXN</b>";
       document.getElementById("lblUsd").textContent = en ? "How many USD?" : "¿Cuántos dólares (USD)?";
       document.getElementById("lblRate").textContent = en ? "Rate offered (MXN)" : "¿A cuánto te lo toman?";
       document.getElementById("lblGet").textContent = en ? "You get / charged:" : "Recibes / te descuentan:";
@@ -916,6 +943,13 @@
       document.getElementById("nNight").textContent = en ? "Clubs" : "Antros";
       document.getElementById("nEvents").textContent = en ? "Events" : "Eventos";
       document.getElementById("nComedy").textContent = en ? "Comedy" : "Comedia";
+      document.getElementById("guestDesc").textContent = en ? "We'll prep your WhatsApp message to get on the list or ask for prices." : "Armamos tu mensaje directo para apartar lugar o pedir precios sin filas.";
+      document.getElementById("guestSendBtn").textContent = en ? "Send on WhatsApp" : "Enviar por WhatsApp";
+      document.getElementById("guestCancelBtn").textContent = en ? "Cancel" : "Cancelar";
+      document.getElementById("promTitle").textContent = en ? "Promote your Club, Tour or Show 🚀" : "Publica tu Antro, Tour, Evento o Show 🚀";
+      document.getElementById("promDesc").textContent = en ? "Running parties, tours, or stand-up in Los Cabos? Send us the details:" : "¿Organizas fiestas, tienes lanchas/tours o eres comediante en Los Cabos? Mándanos los datos:";
+      document.getElementById("promSendBtn").textContent = en ? "Publish via WhatsApp" : "Publicar vía WhatsApp";
+      document.getElementById("promCloseBtn").textContent = en ? "Close" : "Cerrar";
       updateLiveBar();
       renderJoke();
       calcFX();
