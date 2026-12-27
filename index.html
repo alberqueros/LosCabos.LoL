@@ -6,26 +6,27 @@
   <title>loscabos.lol | Antros, Tours, Eventos, Comedia y Semáforo del Dólar</title>
   <meta name="description" content="La guía mobile-first y sin filtro de Los Cabos: vida nocturna, tours al Arco, eventos, stand-up comedy, humor real y calculadora del dólar USD a MXN." />
 
-  <!-- Open Graph para vista previa en WhatsApp y redes -->
-  <meta property="og:title" content="loscabos.lol | Vida Nocturna, Tours, Comedia y Semáforo del Dólar" />
+  <!-- Open Graph para WhatsApp y redes -->
+  <meta property="og:title" content="loscabos.lol | Cabo Nightlife, Tours, Comedy & Dollar Check" />
   <meta property="og:description" content="Descubre antros, tours, stand-up en Los Cabos y revisa si te están tomando bien el dólar hoy." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://loscabos.lol" />
-  <meta name="theme-color" content="#070913" />
+  <meta name="theme-color" content="#070d19" />
 
   <style>
     :root {
-      --bg: #070913;
-      --surface: #111629;
-      --surface-2: #18203a;
-      --text: #f5f7ff;
-      --muted: #93a1c6;
-      --cyan: #00e5ff;
-      --pink: #ff2e97;
-      --yellow: #ffd166;
-      --green: #06d6a0;
-      --purple: #9b5de5;
-      --border: rgba(255, 255, 255, 0.08);
+      --bg: #070d19;
+      --surface: #0f1a2e;
+      --surface-2: #162642;
+      --text: #f8fbff;
+      --muted: #a6bbd9;
+      --cyan: #00f0d2;      /* Turquesa Mar de Cortés */
+      --coral: #ff5e3a;     /* Coral Atardecer */
+      --amber: #ff9f1c;     /* Ámbar Tequila Sunrise */
+      --yellow: #ffc857;    /* Dorado Sol de Cabo */
+      --green: #22e58b;     /* Verde Dólar */
+      --border: rgba(255, 255, 255, 0.14);
+      --icon-bg: rgba(255, 255, 255, 0.12);
     }
 
     * {
@@ -37,10 +38,14 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at top right, rgba(255, 94, 58, 0.16), transparent 40%),
+        radial-gradient(circle at top left, rgba(0, 240, 210, 0.14), transparent 40%),
+        var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
+      padding-bottom: 96px;
       line-height: 1.4;
+      min-height: 100vh;
     }
 
     /* Header */
@@ -48,7 +53,7 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(7, 9, 19, 0.94);
+      background: rgba(7, 13, 25, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 11px 14px;
@@ -68,7 +73,7 @@
     .logo span { color: var(--cyan); }
 
     .logo b {
-      background: linear-gradient(90deg, var(--pink), var(--yellow));
+      background: linear-gradient(90deg, var(--coral), var(--yellow));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -80,50 +85,61 @@
     }
 
     .fx-pill-btn {
-      background: rgba(6, 214, 160, 0.14);
-      color: var(--green);
-      border: 1px solid rgba(6, 214, 160, 0.45);
+      background: rgba(34, 229, 139, 0.2);
+      color: #eafff5;
+      border: 1.5px solid var(--green);
       border-radius: 999px;
-      padding: 6px 9px;
+      padding: 6px 10px;
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
+      box-shadow: 0 0 12px rgba(34, 229, 139, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
+    .fx-pill-btn:active { transform: scale(0.94); }
+
     .lang-btn {
-      background: var(--surface-2);
-      color: var(--cyan);
-      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(0, 240, 210, 0.16);
+      color: #ffffff;
+      border: 1.5px solid var(--cyan);
       border-radius: 999px;
       padding: 6px 9px;
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
+      transition: transform 0.15s ease;
     }
 
+    .lang-btn:active { transform: scale(0.94); }
+
     .pill-promote {
-      background: linear-gradient(135deg, var(--pink), #ff6b6b);
-      color: #fff;
+      background: linear-gradient(135deg, var(--coral), var(--amber));
+      color: #070d19;
       border: none;
       border-radius: 999px;
-      padding: 7px 10px;
+      padding: 7px 11px;
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(255, 94, 58, 0.35);
+      transition: transform 0.15s ease;
     }
+
+    .pill-promote:active { transform: scale(0.94); }
 
     /* Live Mood Banner */
     .live-bar {
       margin: 12px 16px 6px;
       padding: 10px 14px;
       border-radius: 14px;
-      background: linear-gradient(90deg, rgba(0, 229, 255, 0.14), rgba(155, 93, 229, 0.16));
-      border: 1px solid rgba(0, 229, 255, 0.28);
+      background: linear-gradient(90deg, rgba(0, 240, 210, 0.18), rgba(255, 159, 28, 0.16));
+      border: 1px solid rgba(0, 240, 210, 0.4);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -131,22 +147,28 @@
     }
 
     .pulse {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 10px var(--green);
+      box-shadow: 0 0 12px var(--green);
       flex-shrink: 0;
+      animation: pulseGlow 1.8s infinite;
     }
 
-    /* Stories */
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.7; }
+    }
+
+    /* Stories con íconos de alto contraste */
     .stories-title {
       padding: 10px 16px 6px;
       font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.7px;
-      color: var(--muted);
+      color: var(--yellow);
     }
 
     .stories {
@@ -163,37 +185,42 @@
       flex: 0 0 76px;
       text-align: center;
       cursor: pointer;
+      transition: transform 0.15s ease;
     }
 
+    .story:active { transform: scale(0.92); }
+
     .story-ring {
-      width: 62px;
-      height: 62px;
-      margin: 0 auto 5px;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 6px;
       border-radius: 50%;
-      padding: 2.5px;
-      background: linear-gradient(135deg, var(--pink), var(--yellow), var(--cyan));
+      padding: 3px;
+      background: linear-gradient(135deg, var(--coral), var(--yellow), var(--cyan));
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
 
     .story-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: var(--surface-2);
+      background: linear-gradient(145deg, #213860, #12213d);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       border: 2px solid var(--bg);
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
     }
 
     .story span {
       display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -219,22 +246,23 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 7px 6px;
+      padding: 8px 6px;
       border-radius: 9px;
       font-size: 0.75rem;
       font-weight: 800;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .zone-btn.active {
-      background: var(--surface-2);
-      color: var(--cyan);
+      background: var(--cyan);
+      color: #070d19;
     }
 
     .search-box {
       width: 100%;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       color: var(--text);
       padding: 11px 14px;
       border-radius: 12px;
@@ -257,27 +285,31 @@
 
     .chip {
       flex: 0 0 auto;
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #e8f1ff;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
+
+    .chip:active { transform: scale(0.95); }
 
     .chip.active {
       background: var(--cyan);
-      color: #070913;
+      color: #070d19;
       border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 210, 0.35);
     }
 
     /* Humor Box */
     .lol-box {
       margin: 0 16px 16px;
-      background: linear-gradient(135deg, #171c36, #231336);
-      border: 1px solid rgba(255, 46, 151, 0.32);
+      background: linear-gradient(135deg, #10203a, #24193d);
+      border: 1.5px solid rgba(255, 200, 87, 0.45);
       border-radius: 16px;
       padding: 14px;
     }
@@ -291,7 +323,7 @@
 
     .lol-head span {
       font-size: 0.72rem;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--yellow);
       text-transform: uppercase;
     }
@@ -303,32 +335,38 @@
     }
 
     .btn-mini {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
       border-radius: 9px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       text-decoration: none;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease;
     }
+
+    .btn-mini:active { transform: scale(0.95); }
 
     /* Utilidades (Semáforo Dólar + Propinas) */
     .tools-card {
       margin: 0 16px 18px;
-      background: linear-gradient(145deg, #101930, #161b33);
-      border: 1px solid rgba(0, 229, 255, 0.28);
+      background: linear-gradient(145deg, #11223d, #0f1b33);
+      border: 1.5px solid rgba(0, 240, 210, 0.4);
       border-radius: 18px;
       padding: 15px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .tool-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.35);
       padding: 4px;
       border-radius: 12px;
       margin-bottom: 12px;
@@ -337,17 +375,18 @@
     .tool-tab {
       background: transparent;
       border: none;
-      color: var(--muted);
-      padding: 8px;
+      color: #cfe0ff;
+      padding: 9px 8px;
       border-radius: 9px;
       font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .tool-tab.active {
       background: var(--cyan);
-      color: #070913;
+      color: #070d19;
     }
 
     .fx-head {
@@ -370,16 +409,16 @@
     .fx-label {
       display: block;
       font-size: 0.72rem;
-      color: var(--muted);
+      color: #cfe0ff;
       margin-bottom: 4px;
       font-weight: 700;
     }
 
     .fx-input {
       width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: #0a1426;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 0.95rem;
@@ -398,26 +437,27 @@
 
     .tip-btn {
       background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+      color: #ffffff;
+      border: 1.5px solid var(--border);
       border-radius: 10px;
-      padding: 8px;
-      font-size: 0.82rem;
+      padding: 9px;
+      font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
     }
 
     .tip-btn.active {
       background: var(--yellow);
-      color: #070913;
+      color: #070d19;
       border-color: var(--yellow);
     }
 
     .fx-result {
-      background: rgba(0, 0, 0, 0.24);
+      background: rgba(0, 0, 0, 0.3);
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .fx-row {
@@ -434,18 +474,18 @@
     }
 
     .fx-verdict {
-      font-size: 0.79rem;
-      padding: 9px 11px;
+      font-size: 0.8rem;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.35;
     }
 
-    .fx-supergood { background: rgba(6, 214, 160, 0.18); border: 1px solid rgba(6, 214, 160, 0.6); color: #9effe4; }
-    .fx-good { background: rgba(0, 229, 255, 0.14); border: 1px solid rgba(0, 229, 255, 0.45); color: #b8f6ff; }
-    .fx-regular { background: rgba(255, 209, 102, 0.14); border: 1px solid rgba(255, 209, 102, 0.45); color: #ffe7a8; }
-    .fx-bad { background: rgba(255, 146, 43, 0.16); border: 1px solid rgba(255, 146, 43, 0.5); color: #ffd0a6; }
-    .fx-superbad { background: rgba(255, 46, 99, 0.2); border: 1px solid rgba(255, 46, 99, 0.6); color: #ffb3c6; }
+    .fx-supergood { background: rgba(34, 229, 139, 0.2); border: 1.5px solid #22e58b; color: #d8ffec; }
+    .fx-good { background: rgba(0, 240, 210, 0.16); border: 1.5px solid #00f0d2; color: #d4fff9; }
+    .fx-regular { background: rgba(255, 200, 87, 0.18); border: 1.5px solid #ffc857; color: #fff1cc; }
+    .fx-bad { background: rgba(255, 146, 43, 0.2); border: 1.5px solid #ff922b; color: #ffe1c4; }
+    .fx-superbad { background: rgba(255, 46, 99, 0.22); border: 1.5px solid #ff2e63; color: #ffd1dc; }
 
     /* Feed */
     .feed-header {
@@ -456,7 +496,7 @@
     }
 
     .feed-header h2 { font-size: 1.05rem; font-weight: 900; }
-    .feed-header small { color: var(--cyan); font-weight: 700; }
+    .feed-header small { color: var(--cyan); font-weight: 800; }
 
     .feed {
       display: grid;
@@ -466,43 +506,76 @@
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 18px;
       padding: 15px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .card:hover { border-color: rgba(0, 240, 210, 0.38); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     .card-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 8px;
     }
 
     .badge {
       font-size: 0.68rem;
-      font-weight: 800;
-      padding: 3px 9px;
+      font-weight: 900;
+      padding: 4px 9px;
       border-radius: 999px;
       text-transform: uppercase;
     }
 
-    .b-night { background: rgba(255, 46, 151, 0.18); color: #ff7ec0; }
-    .b-tour { background: rgba(0, 229, 255, 0.16); color: var(--cyan); }
-    .b-event { background: rgba(255, 209, 102, 0.18); color: var(--yellow); }
-    .b-comedy { background: rgba(6, 214, 160, 0.16); color: var(--green); }
-    .b-zone { background: rgba(255, 255, 255, 0.07); color: var(--muted); }
+    .b-night { background: rgba(255, 94, 58, 0.22); color: #ffb2a0; border: 1px solid rgba(255, 94, 58, 0.45); }
+    .b-tour { background: rgba(0, 240, 210, 0.18); color: #9effef; border: 1px solid rgba(0, 240, 210, 0.45); }
+    .b-event { background: rgba(255, 200, 87, 0.2); color: #ffe7a8; border: 1px solid rgba(255, 200, 87, 0.45); }
+    .b-comedy { background: rgba(34, 229, 139, 0.18); color: #a8ffd5; border: 1px solid rgba(34, 229, 139, 0.45); }
+    .b-zone { background: rgba(255, 255, 255, 0.12); color: #e2ecff; }
 
-    .card h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    /* Botón Favorito (alto contraste) */
+    .fav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .fav-btn:active { transform: scale(0.86); }
+    .fav-btn.saved {
+      background: rgba(255, 200, 87, 0.26);
+      border-color: var(--yellow);
+    }
+
+    .card h3 { font-size: 1.12rem; margin-bottom: 4px; }
     .card-info { font-size: 0.78rem; color: var(--yellow); font-weight: 700; margin-bottom: 8px; }
-    .card p { font-size: 0.87rem; color: #dbe3f8; margin-bottom: 10px; }
+    .card p { font-size: 0.87rem; color: #e4ecff; margin-bottom: 10px; }
 
     .tip-pill {
-      background: rgba(0, 229, 255, 0.07);
+      background: rgba(0, 240, 210, 0.1);
       border-left: 3px solid var(--cyan);
-      padding: 7px 10px;
+      padding: 8px 10px;
       border-radius: 0 8px 8px 0;
       font-size: 0.78rem;
-      color: #cdeeff;
+      color: #d6fff8;
       margin-bottom: 12px;
     }
 
@@ -513,24 +586,32 @@
       border: none;
       border-radius: 11px;
       padding: 10px;
-      font-size: 0.8rem;
-      font-weight: 800;
+      font-size: 0.82rem;
+      font-weight: 900;
       cursor: pointer;
       text-align: center;
       text-decoration: none;
+      transition: transform 0.15s ease;
     }
+
+    .btn-action:active { transform: scale(0.96); }
 
     .btn-vote {
       flex: 0 0 auto;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      padding: 10px 13px;
     }
 
-    .btn-vote.active { border-color: var(--pink); color: #ff7ec0; }
+    .btn-vote.active {
+      background: rgba(255, 94, 58, 0.24);
+      border-color: var(--coral);
+      color: #ffd0c4;
+    }
+
     .btn-primary { background: var(--green); color: #052018; }
-    .btn-vip { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; }
+    .btn-vip { background: linear-gradient(135deg, var(--coral), var(--amber)); color: #070d19; }
 
     /* Footer */
     footer {
@@ -540,42 +621,89 @@
       color: var(--muted);
     }
 
-    /* Bottom Nav */
+    /* Bottom Nav con íconos en cápsula de alto contraste */
     .nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(7, 9, 19, 0.95);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
+      background: rgba(7, 13, 25, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       justify-content: space-around;
-      padding: 8px 4px 12px;
+      padding: 7px 4px 11px;
       z-index: 70;
     }
 
     .nav button {
       background: none;
       border: none;
-      color: var(--muted);
-      font-size: 0.68rem;
+      color: #bfd0ec;
+      font-size: 0.67rem;
       font-weight: 800;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       cursor: pointer;
+      padding: 2px 6px;
     }
 
-    .nav button.active { color: var(--cyan); }
-    .nav button span { font-size: 1.15rem; }
+    .nav .n-ico {
+      width: 34px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.08rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav button.active {
+      color: var(--cyan);
+    }
+
+    .nav button.active .n-ico {
+      background: rgba(0, 240, 210, 0.24);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 10px rgba(0, 240, 210, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* Toast flotante */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f1a2e;
+      color: #ffffff;
+      border: 1.5px solid var(--cyan);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     /* Modals */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       display: none;
       align-items: flex-end;
       z-index: 100;
@@ -588,7 +716,7 @@
       width: 100%;
       border-radius: 22px 22px 0 0;
       padding: 20px 18px 26px;
-      border-top: 1px solid var(--border);
+      border-top: 2px solid var(--cyan);
     }
 
     .modal h3 { font-size: 1.15rem; margin-bottom: 6px; }
@@ -596,9 +724,9 @@
 
     .field {
       width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: #0a1426;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
       padding: 11px 12px;
       border-radius: 10px;
       margin-bottom: 10px;
@@ -653,14 +781,15 @@
   <div class="controls">
     <div class="zone-tabs">
       <button class="zone-btn active" id="zAll" onclick="setZone('all', this)">Todo Cabo</button>
-      <button class="zone-btn" onclick="setZone('CSL', this)">Cabo San Lucas</button>
-      <button class="zone-btn" onclick="setZone('SJC', this)">San José</button>
+      <button class="zone-btn" id="zCsl" onclick="setZone('CSL', this)">Cabo San Lucas</button>
+      <button class="zone-btn" id="zSjc" onclick="setZone('SJC', this)">San José</button>
     </div>
     <input id="searchInput" class="search-box" type="text" placeholder="Buscar antro, tour, evento, comediante..." />
   </div>
 
   <div class="chips" id="chips">
     <button class="chip active" data-cat="todos" id="cAll">✨ Todos</button>
+    <button class="chip" data-cat="favs" id="cFavs">⭐ Favoritos</button>
     <button class="chip" data-cat="nightlife" id="cNight">🍸 Vida Nocturna</button>
     <button class="chip" data-cat="tours" id="cTours">🚤 Tours</button>
     <button class="chip" data-cat="eventos" id="cEvents">🎉 Eventos</button>
@@ -769,12 +898,14 @@
     loscabos.lol © 2026 · Los Cabos, B.C.S., México
   </footer>
 
+  <div class="toast" id="toast"></div>
+
   <nav class="nav">
-    <button class="active" onclick="navSelect('todos', this)"><span>🔥</span><em id="nTop" style="font-style:normal">Top</em></button>
-    <button onclick="navSelect('nightlife', this)"><span>🍸</span><em id="nNight" style="font-style:normal">Antros</em></button>
-    <button onclick="navSelect('tours', this)"><span>🚤</span><em id="nTours" style="font-style:normal">Tours</em></button>
-    <button onclick="navSelect('eventos', this)"><span>🎉</span><em id="nEvents" style="font-style:normal">Eventos</em></button>
-    <button onclick="navSelect('comedia', this)"><span>🎤</span><em id="nComedy" style="font-style:normal">Comedia</em></button>
+    <button class="active" onclick="navSelect('todos', this)"><div class="n-ico">🔥</div><em id="nTop" style="font-style:normal">Top</em></button>
+    <button onclick="navSelect('nightlife', this)"><div class="n-ico">🍸</div><em id="nNight" style="font-style:normal">Antros</em></button>
+    <button onclick="navSelect('tours', this)"><div class="n-ico">🚤</div><em id="nTours" style="font-style:normal">Tours</em></button>
+    <button onclick="navSelect('eventos', this)"><div class="n-ico">🎉</div><em id="nEvents" style="font-style:normal">Eventos</em></button>
+    <button onclick="navSelect('comedia', this)"><div class="n-ico">🎤</div><em id="nComedy" style="font-style:normal">Comedia</em></button>
   </nav>
 
   <!-- Modal Guestlist -->
@@ -895,14 +1026,25 @@
       jokeIdx: 0,
       tipPct: 15,
       selectedItem: "",
-      votes: JSON.parse(localStorage.getItem("loscabos_votes") || "{}")
+      votes: JSON.parse(localStorage.getItem("loscabos_votes") || "{}"),
+      favs: JSON.parse(localStorage.getItem("loscabos_favs") || "[]")
     };
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2000);
+    }
 
     function goToFx() {
       switchTool("fx");
       document.getElementById("fxRate").value = ACCEPTABLE_AVG.toFixed(2);
       calcFX();
       document.getElementById("toolsSection").scrollIntoView({ behavior: "smooth" });
+      showToast(state.lang === "en" ? "Fair rate loaded: $18.00" : "Valor aceptable cargado: $18.00");
     }
 
     function toggleLang() {
@@ -917,6 +1059,7 @@
       document.getElementById("zAll").textContent = en ? "All Cabo" : "Todo Cabo";
       document.getElementById("searchInput").placeholder = en ? "Search club, tour, event, comedy..." : "Buscar antro, tour, evento, comediante...";
       document.getElementById("cAll").textContent = en ? "✨ All" : "✨ Todos";
+      document.getElementById("cFavs").textContent = en ? "⭐ Saved" : "⭐ Favoritos";
       document.getElementById("cNight").textContent = en ? "🍸 Nightlife" : "🍸 Vida Nocturna";
       document.getElementById("cTours").textContent = en ? "🚤 Tours" : "🚤 Tours";
       document.getElementById("cEvents").textContent = en ? "🎉 Events" : "🎉 Eventos";
@@ -943,17 +1086,11 @@
       document.getElementById("nNight").textContent = en ? "Clubs" : "Antros";
       document.getElementById("nEvents").textContent = en ? "Events" : "Eventos";
       document.getElementById("nComedy").textContent = en ? "Comedy" : "Comedia";
-      document.getElementById("guestDesc").textContent = en ? "We'll prep your WhatsApp message to get on the list or ask for prices." : "Armamos tu mensaje directo para apartar lugar o pedir precios sin filas.";
-      document.getElementById("guestSendBtn").textContent = en ? "Send on WhatsApp" : "Enviar por WhatsApp";
-      document.getElementById("guestCancelBtn").textContent = en ? "Cancel" : "Cancelar";
-      document.getElementById("promTitle").textContent = en ? "Promote your Club, Tour or Show 🚀" : "Publica tu Antro, Tour, Evento o Show 🚀";
-      document.getElementById("promDesc").textContent = en ? "Running parties, tours, or stand-up in Los Cabos? Send us the details:" : "¿Organizas fiestas, tienes lanchas/tours o eres comediante en Los Cabos? Mándanos los datos:";
-      document.getElementById("promSendBtn").textContent = en ? "Publish via WhatsApp" : "Publicar vía WhatsApp";
-      document.getElementById("promCloseBtn").textContent = en ? "Close" : "Cerrar";
       updateLiveBar();
       renderJoke();
       calcFX();
       renderFeed();
+      showToast(en ? "Switched to English" : "Cambiado a Español");
     }
 
     function updateLiveBar() {
@@ -1050,11 +1187,26 @@
       renderFeed();
     }
 
+    function toggleFav(id) {
+      const idx = state.favs.indexOf(id);
+      if (idx === -1) {
+        state.favs.push(id);
+        showToast(state.lang === "en" ? "⭐ Saved to favorites" : "⭐ Guardado en favoritos");
+      } else {
+        state.favs.splice(idx, 1);
+        showToast(state.lang === "en" ? "Removed from favorites" : "Quitado de favoritos");
+      }
+      localStorage.setItem("loscabos_favs", JSON.stringify(state.favs));
+      renderFeed();
+    }
+
     function renderFeed() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
       const l = state.lang;
       const list = data.filter(function (item) {
-        const okCat = state.cat === "todos" || item.cat === state.cat;
+        const okCat =
+          state.cat === "todos" ||
+          (state.cat === "favs" ? state.favs.indexOf(item.id) !== -1 : item.cat === state.cat);
         const okZone = state.zone === "all" || item.zone === state.zone;
         const okSearch = !q || item.title.toLowerCase().includes(q) || item.desc[l].toLowerCase().includes(q);
         return okCat && okZone && okSearch;
@@ -1064,20 +1216,31 @@
       const feed = document.getElementById("feed");
 
       if (!list.length) {
-        feed.innerHTML = '<div class="card"><p style="text-align:center;margin:0;color:var(--muted);">' + (l === "en" ? "No spots match that filter." : "No hay resultados con ese filtro.") + '</p></div>';
+        feed.innerHTML =
+          '<div class="card"><p style="text-align:center;margin:0;color:var(--muted);">' +
+          (state.cat === "favs"
+            ? (l === "en" ? "No saved spots yet. Tap ⭐ on any card!" : "Aún no tienes favoritos. ¡Toca ⭐ en cualquier tarjeta!")
+            : (l === "en" ? "No spots match that filter." : "No hay resultados con ese filtro.")) +
+          '</p></div>';
         return;
       }
 
       feed.innerHTML = list.map(function (item) {
         const v = state.votes[item.id] || { count: 14, liked: false };
+        const isFav = state.favs.indexOf(item.id) !== -1;
         const zoneName = item.zone === "CSL" ? "Cabo San Lucas" : "San José del Cabo";
         const safeTitle = item.title.replace(/'/g, "\\'");
-        const ctaText = item.ctaType === "vip" ? (l === "en" ? "🎟️ Guestlist / VIP" : "🎟️ Guestlist / Mesa") : (l === "en" ? "📲 Info / Book" : "📲 Cotizar / Info");
+        const ctaText = item.ctaType === "vip"
+          ? (l === "en" ? "🎟️ Guestlist / VIP" : "🎟️ Guestlist / Mesa")
+          : (l === "en" ? "📲 Info / Book" : "📲 Cotizar / Info");
         return (
           '<article class="card">' +
+          '<div class="card-top">' +
           '<div class="card-badges">' +
           '<span class="badge ' + item.badgeClass + '">' + item.badge[l] + '</span>' +
           '<span class="badge b-zone">📍 ' + zoneName + '</span>' +
+          '</div>' +
+          '<button class="fav-btn ' + (isFav ? "saved" : "") + '" onclick="toggleFav(\'' + item.id + '\')" aria-label="Favorite">' + (isFav ? "⭐" : "☆") + '</button>' +
           '</div>' +
           '<h3>' + item.title + '</h3>' +
           '<div class="card-info">' + item.info[l] + '</div>' +
