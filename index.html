@@ -1,1279 +1,769 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>loscabos.lol — La guía no oficial (y real) de Los Cabos</title>
-  <meta name="description" content="Humor local, choque cultural, diccionario cabo y los mejores spots recomendados en Los Cabos, BCS." />
-  <meta name="theme-color" content="#0B132B" />
-
+  <title>loscabos.lol | Antros, Tours, Eventos y Comedia en Los Cabos</title>
   <style>
-    /* =========================================
-       VARIABLES Y RESET (Estética Los Cabos)
-       ========================================= */
     :root {
-      --bg-deep: #0B132B;
-      --bg-card: #1C2541;
-      --bg-card-hover: #243054;
+      --bg: #070913;
+      --surface: #111629;
+      --surface-2: #18203a;
+      --text: #f5f7ff;
+      --muted: #93a1c6;
+      --cyan: #00e5ff;
+      --pink: #ff2e97;
+      --yellow: #ffd166;
+      --green: #06d6a0;
+      --purple: #9b5de5;
       --border: rgba(255, 255, 255, 0.08);
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
-      --accent-teal: #00C2D1;    /* Mar de Cortés */
-      --accent-yellow: #FFD166;  /* Sol / Arena */
-      --accent-coral: #FF6B6B;   /* Atardecer */
-      --whatsapp: #25D366;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-pill: 999px;
-      --header-h: 60px;
-      --bottom-nav-h: 66px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-deep);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background-color: var(--bg-deep);
-      background-image:
-        radial-gradient(circle at 10% 0%, rgba(0, 194, 209, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 90% 20%, rgba(255, 107, 107, 0.10) 0%, transparent 40%);
-      min-height: 100vh;
-      padding-top: var(--header-h);
-      padding-bottom: calc(var(--bottom-nav-h) + 28px);
-      overflow-x: hidden;
-      line-height: 1.45;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+      line-height: 1.4;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input {
-      font-family: inherit;
-      border: none;
-      outline: none;
-      background: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* =========================================
-       HEADER STICKY
-       ========================================= */
-    .header {
-      position: fixed;
+    /* Header */
+    header {
+      position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
-      height: var(--header-h);
-      background: rgba(11, 19, 43, 0.88);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      z-index: 60;
+      background: rgba(7, 9, 19, 0.9);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      z-index: 100;
-      display: flex;
-      align-items: center;
-    }
-
-    .header-inner {
+      padding: 11px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      width: 100%;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .logo {
       font-size: 1.25rem;
       font-weight: 900;
       letter-spacing: -0.5px;
     }
-
-    .brand-dot {
-      color: var(--accent-teal);
-    }
-
-    .brand-badge {
-      font-size: 0.65rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--accent-yellow), var(--accent-coral));
-      color: #0B132B;
-      padding: 2px 6px;
-      border-radius: 6px;
-      letter-spacing: 0.5px;
-      transform: translateY(-1px);
-    }
-
-    .btn-header-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--whatsapp);
-      color: #062814;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 8px 12px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn-header-cta:active {
-      transform: scale(0.95);
-    }
-
-    /* =========================================
-       HERO COMPACTO
-       ========================================= */
-    .hero {
-      padding: 24px 0 20px;
-      text-align: left;
-    }
-
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent-yellow);
-      background: rgba(255, 209, 102, 0.12);
-      border: 1px solid rgba(255, 209, 102, 0.25);
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 12px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.75rem, 6vw, 2.4rem);
-      font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -0.7px;
-      margin-bottom: 10px;
-    }
-
-    .hero h1 span {
-      background: linear-gradient(90deg, var(--accent-teal), var(--accent-yellow));
+    .logo span { color: var(--cyan); }
+    .logo b {
+      background: linear-gradient(90deg, var(--pink), var(--yellow));
       -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+    .header-actions { display: flex; gap: 8px; }
+    .pill-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pill-promote {
+      background: linear-gradient(135deg, var(--pink), #ff6b6b);
+      color: #fff;
     }
 
-    .hero p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-      max-width: 540px;
-    }
-
-    .hero-actions {
+    /* Live Mood Banner (según hora del día) */
+    .live-bar {
+      margin: 12px 16px 6px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(0,229,255,0.14), rgba(155,93,229,0.16));
+      border: 1px solid rgba(0,229,255,0.28);
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
+      font-size: 0.82rem;
+    }
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      flex-shrink: 0;
     }
 
-    .btn {
-      display: inline-flex;
+    /* Stories estilo Instagram / TikTok */
+    .stories-title {
+      padding: 10px 16px 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+    }
+    .stories {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 4px 16px 14px;
+      scrollbar-width: none;
+    }
+    .stories::-webkit-scrollbar { display: none; }
+    .story {
+      flex: 0 0 84px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .story-ring {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 5px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, var(--pink), var(--yellow), var(--cyan));
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: var(--radius-md);
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .story-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      border: 2px solid var(--bg);
+    }
+    .story span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .btn:active {
-      transform: scale(0.96);
+    /* Selector de Zona + Buscador */
+    .controls {
+      padding: 0 16px 12px;
+      display: grid;
+      gap: 10px;
     }
-
-    .btn-primary {
-      background: var(--accent-teal);
-      color: #061A24;
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-main);
+    .zone-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
       border: 1px solid var(--border);
     }
-
-    .btn-coral {
-      background: var(--accent-coral);
-      color: #1F0808;
-    }
-
-    /* =========================================
-       TÍTULOS DE SECCIÓN Y FILTROS
-       ========================================= */
-    .section {
-      padding: 26px 0 10px;
-      scroll-margin-top: calc(var(--header-h) + 8px);
-    }
-
-    .section-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 900;
-      letter-spacing: -0.3px;
-    }
-
-    .section-subtitle {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .link-action {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-teal);
-      white-space: nowrap;
+    .zone-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 7px 6px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 800;
       cursor: pointer;
     }
+    .zone-btn.active {
+      background: var(--surface-2);
+      color: var(--cyan);
+    }
+    .search-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--cyan); }
 
-    .filter-row {
+    /* Chips de categoría */
+    .chips {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      padding: 0 16px 14px;
       scrollbar-width: none;
     }
-
-    .filter-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .pill {
-      flex-shrink: 0;
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
       padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: var(--bg-card);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .pill.active {
-      background: var(--accent-yellow);
-      color: #0B132B;
-      border-color: var(--accent-yellow);
-    }
-
-    /* =========================================
-       TARJETAS DE MEMES (Feed Social)
-       ========================================= */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .grid-2 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .meme-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-
-    .meme-card:hover {
-      border-color: rgba(0, 194, 209, 0.35);
-    }
-
-    .meme-top {
-      padding: 14px 16px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .meme-badge {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-    }
-
-    .badge-gringo {
-      background: rgba(255, 107, 107, 0.16);
-      color: var(--accent-coral);
-      border: 1px solid rgba(255, 107, 107, 0.3);
-    }
-
-    .badge-nacional {
-      background: rgba(0, 194, 209, 0.16);
-      color: var(--accent-teal);
-      border: 1px solid rgba(0, 194, 209, 0.3);
-    }
-
-    .badge-ambos {
-      background: rgba(255, 209, 102, 0.16);
-      color: var(--accent-yellow);
-      border: 1px solid rgba(255, 209, 102, 0.3);
-    }
-
-    .meme-visual {
-      margin: 0 16px;
-      padding: 18px 16px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, rgba(11, 19, 43, 0.9), rgba(28, 37, 65, 0.95));
-      border: 1px dashed rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-    }
-
-    .meme-emoji {
-      font-size: 2.3rem;
-      line-height: 1;
-    }
-
-    .meme-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .meme-body {
-      padding: 12px 16px;
-      font-size: 0.9rem;
-      color: #CBD5E1;
-    }
-
-    .meme-footer {
-      padding: 10px 16px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      margin-top: auto;
-    }
-
-    .btn-react {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .btn-react.liked {
-      background: rgba(255, 107, 107, 0.2);
-      color: var(--accent-coral);
-      border: 1px solid rgba(255, 107, 107, 0.4);
-    }
-
-    .btn-react:active {
-      transform: scale(0.92);
-    }
-
-    .btn-share {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: var(--radius-pill);
-      background: rgba(37, 211, 102, 0.14);
-      color: var(--whatsapp);
+      border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
-
-    .btn-share:active {
-      transform: scale(0.94);
+    .chip.active {
+      background: var(--cyan);
+      color: #070913;
+      border-color: var(--cyan);
     }
 
-    /* =========================================
-       DICCIONARIO CABO
-       ========================================= */
-    .search-box {
-      position: relative;
-      margin-bottom: 14px;
+    /* Tarjeta interactiva de Humor / Realidad */
+    .lol-box {
+      margin: 0 16px 16px;
+      background: linear-gradient(135deg, #171c36, #231336);
+      border: 1px solid rgba(255,46,151,0.32);
+      border-radius: 16px;
+      padding: 14px;
     }
-
-    .search-input {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 13px 16px 13px 42px;
-      border-radius: var(--radius-md);
-      font-size: 0.95rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent-teal);
-    }
-
-    .search-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 1rem;
-      pointer-events: none;
-    }
-
-    .dict-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .dict-trigger {
-      width: 100%;
-      padding: 14px 16px;
+    .lol-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      text-align: left;
-      color: var(--text-main);
-      cursor: pointer;
-      gap: 10px;
-    }
-
-    .dict-term {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--accent-yellow);
-    }
-
-    .dict-chevron {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      transition: transform 0.2s ease;
-    }
-
-    .dict-card.open .dict-chevron {
-      transform: rotate(180deg);
-    }
-
-    .dict-content {
-      display: none;
-      padding: 0 16px 14px;
-      font-size: 0.9rem;
-      color: #CBD5E1;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      padding-top: 10px;
-    }
-
-    .dict-card.open .dict-content {
-      display: block;
-    }
-
-    /* =========================================
-       DIRECTORIO DE ANUNCIANTES
-       ========================================= */
-    .biz-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .biz-card.available {
-      border: 1.5px dashed rgba(255, 209, 102, 0.45);
-      background: rgba(255, 209, 102, 0.04);
-    }
-
-    .biz-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .biz-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .biz-cat {
-      font-size: 0.75rem;
-      color: var(--accent-teal);
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .badge-sponsor {
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: rgba(0, 194, 209, 0.16);
-      color: var(--accent-teal);
-      padding: 4px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .badge-open {
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: rgba(255, 209, 102, 0.2);
-      color: var(--accent-yellow);
-      padding: 4px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .biz-review {
-      font-size: 0.88rem;
-      color: #CBD5E1;
-      font-style: italic;
-    }
-
-    .biz-meta {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .biz-btn {
-      margin-top: auto;
-      width: 100%;
-      padding: 10px;
-      border-radius: var(--radius-md);
-      font-size: 0.85rem;
-      font-weight: 800;
-      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .biz-btn-wa {
-      background: rgba(37, 211, 102, 0.16);
-      color: var(--whatsapp);
-      border: 1px solid rgba(37, 211, 102, 0.3);
-    }
-
-    .biz-btn-ad {
-      background: var(--accent-yellow);
-      color: #0B132B;
-    }
-
-    /* =========================================
-       BANNER CTA ANUNCIANTES + FOOTER
-       ========================================= */
-    .cta-banner {
-      margin: 28px 0 18px;
-      padding: 22px 18px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, #12264D, #1E3A5F);
-      border: 1px solid rgba(0, 194, 209, 0.35);
-      text-align: center;
-    }
-
-    .cta-banner h3 {
-      font-size: 1.25rem;
-      font-weight: 900;
       margin-bottom: 6px;
     }
-
-    .cta-banner p {
+    .lol-head span {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--yellow);
+      text-transform: uppercase;
+    }
+    .lol-box p {
       font-size: 0.9rem;
-      color: #CBD5E1;
-      margin-bottom: 16px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .lol-footer {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-mini {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
     }
 
-    .footer {
-      text-align: center;
+    /* Feed Principal */
+    .feed-header {
+      padding: 2px 16px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .feed-header h2 { font-size: 1.05rem; font-weight: 900; }
+    .feed-header small { color: var(--cyan); font-weight: 700; }
+
+    .feed {
+      display: grid;
+      gap: 14px;
+      padding: 0 16px 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+    }
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .b-night { background: rgba(255,46,151,0.18); color: #ff7ec0; }
+    .b-tour { background: rgba(0,229,255,0.16); color: var(--cyan); }
+    .b-event { background: rgba(255,209,102,0.18); color: var(--yellow); }
+    .b-comedy { background: rgba(6,214,160,0.16); color: var(--green); }
+    .b-zone { background: rgba(255,255,255,0.07); color: var(--muted); }
+
+    .card h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .card-info {
       font-size: 0.78rem;
-      color: var(--text-muted);
-      padding: 12px 0 20px;
+      color: var(--yellow);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.87rem;
+      color: #dbe3f8;
+      margin-bottom: 10px;
+    }
+    .tip-pill {
+      background: rgba(0,229,255,0.07);
+      border-left: 3px solid var(--cyan);
+      padding: 7px 10px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.78rem;
+      color: #cdeeff;
+      margin-bottom: 12px;
+    }
+    .card-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-action {
+      flex: 1;
+      border: none;
+      border-radius: 11px;
+      padding: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-vote {
+      flex: 0 0 auto;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    .btn-vote.active { border-color: var(--pink); color: #ff7ec0; }
+    .btn-primary {
+      background: var(--green);
+      color: #052018;
+    }
+    .btn-vip {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #fff;
     }
 
-    /* =========================================
-       BOTTOM NAVIGATION BAR (Estilo App Móvil)
-       ========================================= */
-    .bottom-nav {
+    /* Bottom Nav */
+    .nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      height: var(--bottom-nav-h);
-      background: rgba(11, 19, 43, 0.94);
+      background: rgba(7, 9, 19, 0.95);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      z-index: 100;
       display: flex;
       justify-content: space-around;
-      align-items: center;
-      padding-bottom: env(safe-area-inset-bottom);
+      padding: 8px 4px 12px;
+      z-index: 70;
     }
-
-    .nav-item {
-      flex: 1;
-      height: 100%;
+    .nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 800;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--text-muted);
-      font-size: 0.7rem;
-      font-weight: 700;
-      transition: color 0.15s ease;
+      gap: 2px;
+      cursor: pointer;
     }
+    .nav button.active { color: var(--cyan); }
+    .nav button span { font-size: 1.15rem; }
 
-    .nav-item.active {
-      color: var(--accent-teal);
-    }
-
-    .nav-icon {
-      font-size: 1.2rem;
-      line-height: 1;
-    }
-
-    /* =========================================
-       MODAL RÁPIDO (Subir meme / Anunciarse)
-       ========================================= */
-    .modal-backdrop {
+    /* Modal Guestlist / Publicar Evento */
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(4, 8, 20, 0.78);
-      backdrop-filter: blur(6px);
-      z-index: 200;
+      background: rgba(0,0,0,0.78);
       display: none;
       align-items: flex-end;
-      justify-content: center;
-      padding: 16px;
+      z-index: 100;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    @media (min-width: 640px) {
-      .modal-backdrop {
-        align-items: center;
-      }
-    }
-
+    .modal-bg.open { display: flex; }
     .modal {
+      background: var(--surface);
       width: 100%;
-      max-width: 440px;
-      background: var(--bg-card);
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px 26px;
+      border-top: 1px solid var(--border);
+    }
+    .modal h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .modal p { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
+    .field {
+      width: 100%;
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      animation: slideUp 0.2s ease;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(20px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 10px;
       margin-bottom: 10px;
-    }
-
-    .modal-title {
-      font-size: 1.15rem;
-      font-weight: 900;
-    }
-
-    .modal-close {
-      color: var(--text-muted);
-      font-size: 1.3rem;
-      cursor: pointer;
-      padding: 4px 8px;
-    }
-
-    .modal p {
       font-size: 0.9rem;
-      color: #CBD5E1;
-      margin-bottom: 16px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 24px 16px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      background: var(--bg-card);
-      border-radius: var(--radius-md);
-      border: 1px dashed var(--border);
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER STICKY -->
-  <header class="header">
-    <div class="container header-inner">
-      <a href="#inicio" class="brand">
-        loscabos<span class="brand-dot">.lol</span>
-        <span class="brand-badge">BCS</span>
-      </a>
-      <button class="btn-header-cta" onclick="openModal('ad')">
-        💬 Anúnciate
-      </button>
+  <header>
+    <div class="logo">loscabos<span>.</span><b>lol</b></div>
+    <div class="header-actions">
+      <button class="pill-btn pill-promote" onclick="openPromoteModal()">+ Subir Evento / Anuncio</button>
     </div>
   </header>
 
-  <main class="container">
+  <div class="live-bar">
+    <div class="pulse"></div>
+    <div id="liveAdvice">Cargando recomendación según la hora en Los Cabos...</div>
+  </div>
 
-    <!-- 1. HERO COMPACTO -->
-    <section id="inicio" class="hero">
-      <div class="hero-tag">🌴 Humor local + Supervivencia turística</div>
-      <h1>La guía no oficial <span>(y real)</span> de Los Cabos</h1>
-      <p>Choque cultural, supervivencia turística y los mejores spots locales sin filtros.</p>
-      <div class="hero-actions">
-        <a href="#memes" class="btn btn-primary">😂 Ver Memes</a>
-        <a href="#diccionario" class="btn btn-secondary">📖 Diccionario Cabo</a>
-      </div>
-    </section>
+  <div class="stories-title">⚡ Lo más movido hoy</div>
+  <div class="stories">
+    <div class="story" onclick="quickFilter('nightlife')">
+      <div class="story-ring"><div class="story-inner">🍸</div></div>
+      <span>Antros VIP</span>
+    </div>
+    <div class="story" onclick="quickFilter('tours')">
+      <div class="story-ring"><div class="story-inner">🚤</div></div>
+      <span>El Arco</span>
+    </div>
+    <div class="story" onclick="quickFilter('comedia')">
+      <div class="story-ring"><div class="story-inner">🎤</div></div>
+      <span>Stand-Up</span>
+    </div>
+    <div class="story" onclick="quickFilter('eventos')">
+      <div class="story-ring"><div class="story-inner">🎧</div></div>
+      <span>Pool Party</span>
+    </div>
+    <div class="story" onclick="openGuestlistModal('Noche de Fiesta en Cabo')">
+      <div class="story-ring"><div class="story-inner">🎟️</div></div>
+      <span>Guestlist</span>
+    </div>
+  </div>
 
-    <!-- 2. SECCIÓN DE MEMES / SITUACIONES CÓMICAS -->
-    <section id="memes" class="section">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">😂 Memes y Casos Reales</h2>
-          <p class="section-subtitle">Lo que pasa todos los días en CSL y SJC</p>
-        </div>
-        <button class="link-action" onclick="openModal('meme')">+ Subir meme</button>
-      </div>
+  <div class="controls">
+    <div class="zone-tabs">
+      <button class="zone-btn active" onclick="setZone('all', this)">Todo Cabo</button>
+      <button class="zone-btn" onclick="setZone('CSL', this)">Cabo San Lucas</button>
+      <button class="zone-btn" onclick="setZone('SJC', this)">San José</button>
+    </div>
+    <input id="searchInput" class="search-box" type="text" placeholder="Buscar antro, tour, evento, comediante..." />
+  </div>
 
-      <div class="filter-row" id="meme-filters">
-        <button class="pill active" data-filter="todos">Todos</button>
-        <button class="pill" data-filter="gringo">Turismo Gringo</button>
-        <button class="pill" data-filter="nacional">Turismo Nacional</button>
-      </div>
+  <div class="chips" id="chips">
+    <button class="chip active" data-cat="todos">✨ Todos</button>
+    <button class="chip" data-cat="nightlife">🍸 Vida Nocturna</button>
+    <button class="chip" data-cat="tours">🚤 Tours</button>
+    <button class="chip" data-cat="eventos">🎉 Eventos</button>
+    <button class="chip" data-cat="comedia">🎤 Comediantes</button>
+  </div>
 
-      <div class="grid" id="meme-list">
-        <!-- Renderizado por JS -->
-      </div>
-    </section>
+  <div class="lol-box">
+    <div class="lol-head">
+      <span>😂 Realidad sin filtro en Cabo</span>
+      <button class="btn-mini" onclick="nextJoke()">Siguiente ↻</button>
+    </div>
+    <p id="jokeText"></p>
+    <div class="lol-footer">
+      <a id="jokeWaShare" class="btn-mini" target="_blank">📲 Mandar al grupo de WhatsApp</a>
+    </div>
+  </div>
 
-    <!-- 3. DICCIONARIO CABO -->
-    <section id="diccionario" class="section">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">📖 Diccionario Cabo</h2>
-          <p class="section-subtitle">Traducción real de lo que te dicen vs. lo que pasa</p>
-        </div>
-      </div>
+  <div class="feed-header">
+    <h2>Cartelera y Planes Top</h2>
+    <small id="countLabel"></small>
+  </div>
 
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input
-          type="text"
-          id="dict-search"
-          class="search-input"
-          placeholder="Buscar término (ej. Ahorita, vista al mar...)"
-          autocomplete="off"
-        />
-      </div>
+  <main class="feed" id="feed"></main>
 
-      <div class="grid" id="dict-list">
-        <!-- Renderizado por JS -->
-      </div>
-    </section>
-
-    <!-- 4. DIRECTORIO DE ANUNCIANTES -->
-    <section id="directorio" class="section">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">📍 Directorio Local</h2>
-          <p class="section-subtitle">Negocios recomendados (con reseña honesta)</p>
-        </div>
-      </div>
-
-      <div class="filter-row" id="biz-filters">
-        <button class="pill active" data-filter="todos">Todos</button>
-        <button class="pill" data-filter="comida">Comida & Cruda</button>
-        <button class="pill" data-filter="traslados">Traslados</button>
-        <button class="pill" data-filter="tours">Tours & Mar</button>
-        <button class="pill" data-filter="servicios">Servicios</button>
-      </div>
-
-      <div class="grid grid-2" id="biz-list">
-        <!-- Renderizado por JS -->
-      </div>
-    </section>
-
-    <!-- 5. BANNER CTA ANUNCIANTES -->
-    <section class="cta-banner">
-      <h3>¿Tienes un negocio en Los Cabos?</h3>
-      <p>Pon tu anuncio donde sí nos ven. Reseñas con humor, tráfico real y contacto directo a tu WhatsApp.</p>
-      <a
-        href="https://wa.me/526241786652?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20anunciar%20mi%20negocio%20en%20loscabos.lol"
-        target="_blank"
-        rel="noopener"
-        class="btn btn-coral"
-      >
-        🚀 Anunciar mi negocio ahora
-      </a>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-      <p>© 2026 <strong>loscabos.lol</strong> · Hecho con sol, sal y humor en Los Cabos, BCS.</p>
-      <p style="margin-top: 6px;">Publicidad y colaboraciones: WhatsApp +52 624 178 6652</p>
-    </footer>
-
-  </main>
-
-  <!-- NAVEGACIÓN INFERIOR FIJA (Tipo App Móvil) -->
-  <nav class="bottom-nav" aria-label="Navegación principal">
-    <a href="#inicio" class="nav-item active" data-nav="inicio">
-      <span class="nav-icon">🏠</span>
-      <span>Inicio</span>
-    </a>
-    <a href="#memes" class="nav-item" data-nav="memes">
-      <span class="nav-icon">😂</span>
-      <span>Memes</span>
-    </a>
-    <a href="#diccionario" class="nav-item" data-nav="diccionario">
-      <span class="nav-icon">📖</span>
-      <span>Diccionario</span>
-    </a>
-    <a href="#directorio" class="nav-item" data-nav="directorio">
-      <span class="nav-icon">📍</span>
-      <span>Directorio</span>
-    </a>
+  <nav class="nav">
+    <button class="active" onclick="navSelect('todos', this)"><span>🔥</span>Top</button>
+    <button onclick="navSelect('nightlife', this)"><span>🍸</span>Antros</button>
+    <button onclick="navSelect('tours', this)"><span>🚤</span>Tours</button>
+    <button onclick="navSelect('eventos', this)"><span>🎉</span>Eventos</button>
+    <button onclick="navSelect('comedia', this)"><span>🎤</span>Comedia</button>
   </nav>
 
-  <!-- MODAL RÁPIDO -->
-  <div class="modal-backdrop" id="action-modal" onclick="closeModal(event)">
-    <div class="modal" onclick="event.stopPropagation()">
-      <div class="modal-header">
-        <div class="modal-title" id="modal-title">Anúnciate en loscabos.lol</div>
-        <button class="modal-close" onclick="closeModal()">✕</button>
-      </div>
-      <p id="modal-desc">
-        Llega a turistas y locales con anuncios que la gente sí lee y comparte. Mándanos mensaje directo por WhatsApp.
-      </p>
-      <a
-        id="modal-wa-link"
-        href="https://wa.me/526241786652"
-        target="_blank"
-        rel="noopener"
-        class="btn btn-primary"
-        style="width: 100%; background: var(--whatsapp); color: #062814;"
-      >
-        Ir a WhatsApp (+52 624 178 6652)
-      </a>
+  <!-- Modal Guestlist / Reserva Rápida -->
+  <div class="modal-bg" id="guestModal" onclick="if(event.target===this) closeModals()">
+    <div class="modal">
+      <h3 id="guestTitle">Guestlist / Info Rápida 🎟️</h3>
+      <p>Armamos tu mensaje directo para apartar lugar o pedir precios sin filas.</p>
+      <input id="gName" class="field" type="text" placeholder="Tu nombre o grupo" />
+      <input id="gPax" class="field" type="number" placeholder="¿Cuántas personas van? (ej. 4)" />
+      <button class="btn-action btn-vip" style="width:100%;" onclick="sendGuestlist()">Enviar por WhatsApp</button>
+      <button class="btn-action btn-vote" style="width:100%;margin-top:8px;" onclick="closeModals()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Modal Anúnciate / Sube tu evento o show -->
+  <div class="modal-bg" id="promoteModal" onclick="if(event.target===this) closeModals()">
+    <div class="modal">
+      <h3>Publica tu Antro, Tour, Evento o Show 🚀</h3>
+      <p>¿Organizas fiestas, tienes lanchas/tours o eres comediante en Los Cabos? Mándanos los datos:</p>
+      <input id="pBusiness" class="field" type="text" placeholder="Nombre del negocio, evento o comediante" />
+      <input id="pType" class="field" type="text" placeholder="Categoría (Antro, Tour, Evento, Comedia)" />
+      <button class="btn-action btn-primary" style="width:100%;" onclick="sendPromote()">Publicar vía WhatsApp</button>
+      <button class="btn-action btn-vote" style="width:100%;margin-top:8px;" onclick="closeModals()">Cerrar</button>
     </div>
   </div>
 
   <script>
-    /* =========================================
-       CONFIGURACIÓN Y DATOS
-       ========================================= */
-    const WA_PHONE = "526241786652";
-    const SITE_URL = "https://loscabos.lol";
+    const WA_NUMBER = "526241786652";
 
-    const MEMES = [
+    const data = [
       {
-        id: "uber-fantasma",
-        category: "nacional",
-        badge: "Turismo Nacional",
-        badgeClass: "badge-nacional",
-        emoji: "🧳🥵",
-        title: "El Uber fantasma del aeropuerto",
-        body: "Cuando sales feliz diciendo 'Ahorita pido un Uber, sale más barato' y terminas caminando con maleta de 23 kg bajo el sol de 38 °C mientras un cactus te mira con lástima.",
-        baseLikes: 142
+        id: "squid-roe",
+        cat: "nightlife",
+        zone: "CSL",
+        badge: "Vida Nocturna",
+        badgeClass: "b-night",
+        title: "El Squid Roe",
+        info: "⏰ 9:00 PM – 3:00 AM · Centro Cabo San Lucas",
+        desc: "Tres pisos de fiesta sin freno. Entras por una cerveza y terminas bailando arriba de las mesas con gente de todo el mundo.",
+        tip: "Tip local: Sin código de vestimenta estricto; llega antes de las 11 PM para evitar fila larga.",
+        ctaType: "vip"
       },
       {
-        id: "efecto-camaron",
-        category: "gringo",
-        badge: "Turismo Gringo",
-        badgeClass: "badge-gringo",
-        emoji: "🦞🧴",
-        title: "El efecto camarón en El Médano (Sunburn)",
-        body: "Llegaron blancos como hoja de papel en el vuelo de las 9:00 AM y para las 4:00 PM ya brillan en la oscuridad, pero juran que 'it's just a little color'.",
-        baseLikes: 98
+        id: "mandala-csl",
+        cat: "nightlife",
+        zone: "CSL",
+        badge: "Vida Nocturna",
+        badgeClass: "b-night",
+        title: "Mandala Los Cabos",
+        info: "⏰ 10:30 PM – 3:00 AM · Zona de Antros CSL",
+        desc: "DJs en vivo, producción de luces y ambiente VIP en el corazón de la fiesta de San Lucas.",
+        tip: "Tip local: Dress code casual elegante (evita sandalias de playa o gorras).",
+        ctaType: "vip"
       },
       {
-        id: "cuenta-marina",
-        category: "todos",
-        isBoth: true,
-        badge: "Gringo vs. Nacional",
-        badgeClass: "badge-ambos",
-        emoji: "🧾💸",
-        title: "La cuenta en la Marina: $1,200 MXN",
-        body: "El gringo ve $60 USD, dice 'What a steal!' y deja 25% de propina. El nacional se queda viendo el horizonte con música dramática y pregunta: 'Oiga, ¿sí trae el guacamole incluido?'",
-        baseLikes: 215
+        id: "mango-deck",
+        cat: "nightlife",
+        zone: "CSL",
+        badge: "Beach Club & Fiesta",
+        badgeClass: "b-night",
+        title: "Mango Deck (Playa El Médano)",
+        info: "⏰ 12:00 PM – 7:00 PM · Frente al Arco",
+        desc: "La fiesta de día por excelencia en Cabo: concursos, DJs en la arena y vista directa a Land's End.",
+        tip: "Tip local: El ambiente se prende fuerte a partir de las 3:00 PM.",
+        ctaType: "vip"
       },
       {
-        id: "mito-sjc-csl",
-        category: "nacional",
-        badge: "Turismo Nacional",
-        badgeClass: "badge-nacional",
-        emoji: "🗺️🚗",
-        title: "El mito de que San José y San Lucas están juntos",
-        body: "Reservan hotel en San José del Cabo pensando que van a caminar de noche a los antros de Cabo San Lucas... y descubren 30 km de desierto y un Uber de $800.",
-        baseLikes: 164
+        id: "arco-glass",
+        cat: "tours",
+        zone: "CSL",
+        badge: "Tour Top",
+        badgeClass: "b-tour",
+        title: "Tour al Arco + Playa del Amor",
+        info: "🚤 Salidas cada hora · Marina Cabo San Lucas",
+        desc: "Paseo en lancha fondo de cristal, lobos marinos, Pelícano y parada para fotos en El Arco.",
+        tip: "Tip local: Ve antes de las 11 AM para que el mar esté más calmado y salgan mejores fotos.",
+        ctaType: "normal"
       },
       {
-        id: "todo-10-min",
-        category: "gringo",
-        badge: "Turismo Gringo",
-        badgeClass: "badge-gringo",
-        emoji: "⏱️😅",
-        title: "El clásico 'Todo a 10 minutitos'",
-        body: "Preguntan cuánto hay del corredor al Arco y el local les dice '20 minutitos'. Entre el tráfico de la Transpeninsular y el calor, llegan 50 minutos después cuestionando la física del tiempo.",
-        baseLikes: 87
+        id: "atv-desert",
+        cat: "tours",
+        zone: "SJC",
+        badge: "Aventura",
+        badgeClass: "b-tour",
+        title: "Tour RZR / ATV Desierto y Playa",
+        info: "🏜️ Salidas mañana y tarde · Corredor / SJC",
+        desc: "Recorrido guiado por arroyos, dunas y miradores del Mar de Cortés.",
+        tip: "Tip local: Lleva lentes oscuros y bandana para el polvo del desierto.",
+        ctaType: "normal"
       },
       {
-        id: "tacos-45",
-        category: "gringo",
-        badge: "Turismo Gringo",
-        badgeClass: "badge-gringo",
-        emoji: "🌮🤑",
-        title: "Tacos de $45... ¿pesos o dólares?",
-        body: "Ven el letrero en '$45' y se asustan pensando que son dólares. Cuando descubren que son pesos mexicanos, terminan pidiendo 10 órdenes porque 'es básicamente gratis'.",
-        baseLikes: 129
+        id: "sjc-art-night",
+        cat: "eventos",
+        zone: "SJC",
+        badge: "Evento Semanal",
+        badgeClass: "b-event",
+        title: "Noches de Galerías, Mezcal y Rooftops",
+        info: "🎶 Jueves a Sábado · Distrito del Arte, San José",
+        desc: "Música en vivo, coctelería de autor y ambiente relajado antes de seguir la fiesta.",
+        tip: "Tip local: Ideal para empezar la noche en San José antes de bajar a San Lucas.",
+        ctaType: "normal"
+      },
+      {
+        id: "standup-cabos",
+        cat: "comedia",
+        zone: "CSL",
+        badge: "Comediantes",
+        badgeClass: "b-comedy",
+        title: "Stand-Up Comedy Night: Gringos vs. Locales",
+        info: "🎤 Cartelera en vivo · Cabo San Lucas y San José",
+        desc: "Comediantes locales e invitados tirando humor real sobre vivir y turistear en Los Cabos.",
+        tip: "¿Eres comediante o tienes foro? Toca '+ Subir Evento' arriba para anunciar tu fecha.",
+        ctaType: "vip"
+      },
+      {
+        id: "open-mic-sjc",
+        cat: "comedia",
+        zone: "SJC",
+        badge: "Comedia & Show",
+        badgeClass: "b-comedy",
+        title: "Noche de Micrófono Abierto & Improv",
+        info: "🎭 Todos los fines de semana · San José del Cabo",
+        desc: "Talento local probando rutinas nuevas, buena comida y cheve fría.",
+        tip: "Espacio disponible para patrocinadores y fechas especiales.",
+        ctaType: "normal"
       }
     ];
 
-    const DICTIONARY = [
-      {
-        term: "Ahorita",
-        def: "Unidad de tiempo misteriosa en Los Cabos. Puede significar en 10 minutos, después de comer, mañana o nunca jamás."
-      },
-      {
-        term: "Vista al mar",
-        def: "En descripción de hoteles o rentas: si te subes a una silla en el balcón, te inclinas 45 grados y no hay nubes, alcanzas a ver un pixel azul."
-      },
-      {
-        term: "A 5 minutos de la playa",
-        def: "Sí, a 5 minutos exactos... en helicóptero, sin tráfico y con viento a favor."
-      },
-      {
-        term: "Taco de pescado",
-        def: "El alimento básico del turista gringo. Creen que toda la fauna del Mar de Cortés nace empanizada y dentro de una tortilla de maíz."
-      },
-      {
-        term: "El corredor / La Transpeninsular",
-        def: "La única carretera que une San José con San Lucas. Si un trailer se descompone ahí, tienes tiempo de hacer amigos, leer un libro y reflexionar sobre la vida."
-      },
-      {
-        term: "La glorieta del aeropuerto",
-        def: "Punto mítico donde el turista nacional se convierte en héroe caminando con su maleta para no pagar taxi del aeropuerto."
-      },
-      {
-        term: "Crudencia / El Termómetro de la Cruda",
-        def: "Escala oficial que mide qué tan mal te fue en Squid Roe o en el centro de San José y determina si necesitas chilaquiles, birria o suero urgente."
-      }
+    const jokes = [
+      'Turista: "¿Cuánto hago de San José a San Lucas?" Local: "20 minutitos." (50 minutos después en el tráfico de la Transpeninsular).',
+      'Gringo viendo tacos a $45: "¡Qué caro!" → Se da cuenta que son pesos: "Dame 12 órdenes y una margarita".',
+      'Turista nacional pidiendo Uber en el aeropuerto: modo supervivencia entre 15 taxistas ofreciéndote "Suburban VIP".',
+      'Reservar hotel en San José pensando que puedes caminar a El Squid Roe... clásicos 32 km de desierto.'
     ];
 
-    const BUSINESSES = [
-      {
-        name: "Azul Piscinas",
-        category: "servicios",
-        catLabel: "Servicios · Albercas y Mantenimiento",
-        review: "Porque con este calor de 38 °C, si tu alberca parece agua de horchata, no estás viviendo la experiencia Cabo.",
-        meta: "San José del Cabo & Corredor",
-        waText: "Hola, vi Azul Piscinas en loscabos.lol y me interesa cotizar mantenimiento de alberca.",
-        available: false
-      },
-      {
-        name: "Tu negocio aquí — Comida & Cruda",
-        category: "comida",
-        catLabel: "Espacio disponible · Restaurantes",
-        review: "¿Tienes los mejores chilaquiles, mariscos o tacos de Los Cabos? Aquí va la reseña que da hambre y hace reír.",
-        meta: "San Lucas / San José / Corredor",
-        waText: "Hola, quiero apartar el espacio de Comida & Cruda en loscabos.lol",
-        available: true
-      },
-      {
-        name: "Tu negocio aquí — Traslados VIP",
-        category: "traslados",
-        catLabel: "Espacio disponible · Aeropuerto",
-        review: "Sálvalos del Uber fantasma. Anuncia tu servicio de transporte seguro y sin sorpresas al salir de la terminal.",
-        meta: "Aeropuerto SJD ↔ Todo Los Cabos",
-        waText: "Hola, quiero apartar el espacio de Traslados en loscabos.lol",
-        available: true
-      },
-      {
-        name: "Tu negocio aquí — Tours & Mar",
-        category: "tours",
-        catLabel: "Espacio disponible · El Arco / Yates",
-        review: "Promociona paseos al Arco, snorkel o pesca deportiva con tráfico real de turistas.",
-        meta: "Marina Cabo San Lucas",
-        waText: "Hola, quiero apartar el espacio de Tours & Mar en loscabos.lol",
-        available: true
-      }
-    ];
+    let state = {
+      cat: "todos",
+      zone: "all",
+      jokeIdx: 0,
+      selectedItem: "",
+      votes: JSON.parse(localStorage.getItem("loscabos_votes") || "{}")
+    };
 
-    /* =========================================
-       ESTADO LOCAL (Likes en localStorage)
-       ========================================= */
-    const STORAGE_KEY = "loscabos_lol_likes_v1";
-    let likedIds = [];
-    try {
-      likedIds = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    } catch (e) {
-      likedIds = [];
+    function updateLiveBar() {
+      const h = new Date().getHours();
+      const el = document.getElementById("liveAdvice");
+      if (h >= 6 && h < 14) {
+        el.innerHTML = "<b>Modo Mañana:</b> Ideal para tour al Arco o curar la cruda con chilaquiles.";
+      } else if (h >= 14 && h < 20) {
+        el.innerHTML = "<b>Modo Tarde:</b> Hora de beach club en El Médano y precopeo en la Marina.";
+      } else if (h >= 20 || h < 3) {
+        el.innerHTML = "<b>Modo Fiesta Activo:</b> Antros, rooftops y shows de comedia encendidos.";
+      } else {
+        el.innerHTML = "<b>Modo After / Madrugada:</b> Hora de tacos bajadores y pedir transporte seguro.";
+      }
     }
 
-    function saveLikes() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(likedIds));
-      } catch (e) {}
+    function renderJoke() {
+      const txt = jokes[state.jokeIdx];
+      document.getElementById("jokeText").textContent = txt;
+      document.getElementById("jokeWaShare").href = `https://wa.me/?text=${encodeURIComponent("😂 " + txt + " — Más en https://loscabos.lol")}`;
     }
 
-    /* =========================================
-       RENDERIZADO DE MEMES
-       ========================================= */
-    let currentMemeFilter = "todos";
+    function nextJoke() {
+      state.jokeIdx = (state.jokeIdx + 1) % jokes.length;
+      renderJoke();
+    }
 
-    function renderMemes() {
-      const container = document.getElementById("meme-list");
-      const filtered = MEMES.filter(m => {
-        if (currentMemeFilter === "todos") return true;
-        return m.category === currentMemeFilter || m.isBoth;
+    function toggleVote(id) {
+      if (!state.votes[id]) state.votes[id] = { count: Math.floor(Math.random() * 20) + 9, liked: false };
+      state.votes[id].liked = !state.votes[id].liked;
+      state.votes[id].count += state.votes[id].liked ? 1 : -1;
+      localStorage.setItem("loscabos_votes", JSON.stringify(state.votes));
+      renderFeed();
+    }
+
+    function renderFeed() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const list = data.filter(item => {
+        const okCat = state.cat === "todos" || item.cat === state.cat;
+        const okZone = state.zone === "all" || item.zone === state.zone;
+        const okSearch = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.tip.toLowerCase().includes(q);
+        return okCat && okZone && okSearch;
       });
 
-      container.innerHTML = filtered.map(m => {
-        const isLiked = likedIds.includes(m.id);
-        const totalLikes = m.baseLikes + (isLiked ? 1 : 0);
-        const shareText = encodeURIComponent(`😂 "${m.title}" — ${m.body}\n\nVisto en ${SITE_URL}`);
+      document.getElementById("countLabel").textContent = `${list.length} opciones`;
+      const feed = document.getElementById("feed");
+
+      if (!list.length) {
+        feed.innerHTML = `<div class="card"><p style="text-align:center;margin:0;color:var(--muted);">No hay resultados con ese filtro. Prueba en "Todo Cabo".</p></div>`;
+        return;
+      }
+
+      feed.innerHTML = list.map(item => {
+        const v = state.votes[item.id] || { count: 14, liked: false };
+        const zoneName = item.zone === "CSL" ? "Cabo San Lucas" : "San José del Cabo";
         return `
-          <article class="meme-card">
-            <div class="meme-top">
-              <span class="meme-badge ${m.badgeClass}">${m.badge}</span>
-              <span style="font-size:0.72rem; color:var(--text-muted);">@loscabos.lol</span>
+          <article class="card">
+            <div class="card-badges">
+              <span class="badge ${item.badgeClass}">${item.badge}</span>
+              <span class="badge b-zone">📍 ${zoneName}</span>
             </div>
-            <div class="meme-visual">
-              <div class="meme-emoji">${m.emoji}</div>
-              <h3 class="meme-title">${m.title}</h3>
-            </div>
-            <p class="meme-body">${m.body}</p>
-            <div class="meme-footer">
-              <button class="btn-react ${isLiked ? "liked" : ""}" onclick="toggleLike('${m.id}')">
-                ${isLiked ? "❤️" : "🤍"} Me pasó · <span>${totalLikes}</span>
+            <h3>${item.title}</h3>
+            <div class="card-info">${item.info}</div>
+            <p>${item.desc}</p>
+            <div class="tip-pill">${item.tip}</div>
+            <div class="card-btns">
+              <button class="btn-action btn-vote ${v.liked ? "active" : ""}" onclick="toggleVote('${item.id}')">
+                🔥 ${v.count}
               </button>
-              <a
-                class="btn-share"
-                href="https://wa.me/?text=${shareText}"
-                target="_blank"
-                rel="noopener"
-              >
-                📲 WhatsApp
-              </a>
+              <button class="btn-action ${item.ctaType === "vip" ? "btn-vip" : "btn-primary"}" onclick="openGuestlistModal('${item.title}')">
+                ${item.ctaType === "vip" ? "🎟️ Guestlist / Mesa" : "📲 Cotizar / Info"}
+              </button>
             </div>
           </article>
         `;
       }).join("");
     }
 
-    function toggleLike(id) {
-      if (likedIds.includes(id)) {
-        likedIds = likedIds.filter(x => x !== id);
-      } else {
-        likedIds.push(id);
-      }
-      saveLikes();
-      renderMemes();
-    }
-
-    document.querySelectorAll("#meme-filters .pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#meme-filters .pill").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        currentMemeFilter = btn.dataset.filter;
-        renderMemes();
-      });
+    document.getElementById("chips").addEventListener("click", e => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      state.cat = chip.dataset.cat;
+      renderFeed();
     });
 
-    /* =========================================
-       RENDERIZADO DEL DICCIONARIO CABO
-       ========================================= */
-    function renderDictionary(query = "") {
-      const container = document.getElementById("dict-list");
-      const q = query.trim().toLowerCase();
-      const filtered = DICTIONARY.filter(d =>
-        d.term.toLowerCase().includes(q) || d.def.toLowerCase().includes(q)
-      );
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state">No encontramos ese término... todavía. ¿Nos lo mandas para agregarlo?</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map((d, idx) => `
-        <div class="dict-card ${idx === 0 && !q ? "open" : ""}" onclick="this.classList.toggle('open')">
-          <button type="button" class="dict-trigger">
-            <span class="dict-term">${d.term}</span>
-            <span class="dict-chevron">▼</span>
-          </button>
-          <div class="dict-content">${d.def}</div>
-        </div>
-      `).join("");
+    function setZone(z, btn) {
+      document.querySelectorAll(".zone-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.zone = z;
+      renderFeed();
     }
 
-    document.getElementById("dict-search").addEventListener("input", (e) => {
-      renderDictionary(e.target.value);
-    });
-
-    /* =========================================
-       RENDERIZADO DEL DIRECTORIO DE ANUNCIANTES
-       ========================================= */
-    let currentBizFilter = "todos";
-
-    function renderBusinesses() {
-      const container = document.getElementById("biz-list");
-      const filtered = BUSINESSES.filter(b =>
-        currentBizFilter === "todos" || b.category === currentBizFilter
-      );
-
-      container.innerHTML = filtered.map(b => {
-        const waUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(b.waText)}`;
-        return `
-          <div class="biz-card ${b.available ? "available" : ""}">
-            <div class="biz-top">
-              <div>
-                <div class="biz-name">${b.name}</div>
-                <div class="biz-cat">${b.catLabel}</div>
-              </div>
-              <span class="${b.available ? "badge-open" : "badge-sponsor"}">
-                ${b.available ? "Disponible" : "Recomendado"}
-              </span>
-            </div>
-            <p class="biz-review">"${b.review}"</p>
-            <div class="biz-meta">📍 ${b.meta}</div>
-            <a href="${waUrl}" target="_blank" rel="noopener" class="biz-btn ${b.available ? "biz-btn-ad" : "biz-btn-wa"}">
-              ${b.available ? "🚀 Apartar este espacio" : "💬 Ver ubicación / WhatsApp"}
-            </a>
-          </div>
-        `;
-      }).join("");
+    function quickFilter(cat) {
+      state.cat = cat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.cat === cat));
+      document.getElementById("feed").scrollIntoView({ behavior: "smooth" });
+      renderFeed();
     }
 
-    document.querySelectorAll("#biz-filters .pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#biz-filters .pill").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        currentBizFilter = btn.dataset.filter;
-        renderBusinesses();
-      });
-    });
-
-    /* =========================================
-       MODAL RÁPIDO (Subir meme / Anunciarse)
-       ========================================= */
-    function openModal(type) {
-      const modal = document.getElementById("action-modal");
-      const title = document.getElementById("modal-title");
-      const desc = document.getElementById("modal-desc");
-      const waLink = document.getElementById("modal-wa-link");
-
-      if (type === "meme") {
-        title.textContent = "😂 Mándanos tu meme o anécdota";
-        desc.textContent = "¿Te pasó algo cómico con el tráfico, un turista o la cuenta en Los Cabos? Mándanos el texto o foto por WhatsApp y lo publicamos.";
-        waLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent("Hola, quiero mandar un meme/anécdota para loscabos.lol: ")}`;
-      } else {
-        title.textContent = "🚀 Anúnciate en loscabos.lol";
-        desc.textContent = "Llega a turistas y locales con anuncios que la gente sí lee y comparte. Mándanos mensaje directo por WhatsApp para precios y disponibilidad.";
-        waLink.href = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent("Hola, quiero información para anunciar mi negocio en loscabos.lol")}`;
-      }
-      modal.classList.add("open");
+    function navSelect(cat, btn) {
+      document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      quickFilter(cat);
     }
 
-    function closeModal() {
-      document.getElementById("action-modal").classList.remove("open");
+    function openGuestlistModal(title) {
+      state.selectedItem = title;
+      document.getElementById("guestTitle").textContent = `🎟️ ${title}`;
+      document.getElementById("guestModal").classList.add("open");
     }
 
-    /* =========================================
-       ACTIVE STATE EN BOTTOM NAV AL HACER SCROLL
-       ========================================= */
-    const navItems = document.querySelectorAll(".bottom-nav .nav-item");
-    const sections = ["inicio", "memes", "diccionario", "directorio"].map(id => document.getElementById(id));
+    function openPromoteModal() {
+      document.getElementById("promoteModal").classList.add("open");
+    }
 
-    window.addEventListener("scroll", () => {
-      const scrollPos = window.scrollY + 140;
-      let activeId = "inicio";
-      for (const sec of sections) {
-        if (sec && sec.offsetTop <= scrollPos) {
-          activeId = sec.id;
-        }
-      }
-      navItems.forEach(item => {
-        item.classList.toggle("active", item.dataset.nav === activeId);
-      });
-    }, { passive: true });
+    function closeModals() {
+      document.querySelectorAll(".modal-bg").forEach(m => m.classList.remove("open"));
+    }
 
-    /* =========================================
-       INICIALIZACIÓN
-       ========================================= */
-    renderMemes();
-    renderDictionary();
-    renderBusinesses();
+    function sendGuestlist() {
+      const name = document.getElementById("gName").value || "Un grupo";
+      const pax = document.getElementById("gPax").value || "2";
+      const msg = `Hola, vengo de loscabos.lol. Quiero info / Guestlist para: *${state.selectedItem}*. Nombre: ${name}, Personas: ${pax}.`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+      closeModals();
+    }
+
+    function sendPromote() {
+      const biz = document.getElementById("pBusiness").value || "Mi proyecto";
+      const type = document.getElementById("pType").value || "Evento / Negocio";
+      const msg = `Hola, quiero anunciar *${biz}* (${type}) en loscabos.lol.`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+      closeModals();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderFeed);
+
+    updateLiveBar();
+    renderJoke();
+    renderFeed();
   </script>
 </body>
 </html>
-```
