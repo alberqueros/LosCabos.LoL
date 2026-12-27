@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>loscabos.lol | Antros, Tours, Eventos y Comedia en Los Cabos</title>
+  <title>loscabos.lol | Antros, Tours, Eventos, Comedia y Semáforo del Dólar</title>
+  <meta name="description" content="La guía mobile-first y sin filtro de Los Cabos: vida nocturna, tours al Arco, eventos, stand-up comedy, humor real y calculadora del dólar USD a MXN." />
+
+  <!-- Open Graph para vista previa en WhatsApp y redes -->
+  <meta property="og:title" content="loscabos.lol | Vida Nocturna, Tours, Comedia y Semáforo del Dólar" />
+  <meta property="og:description" content="Descubre antros, tours, stand-up en Los Cabos y revisa si te están tomando bien el dólar hoy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://loscabos.lol" />
+  <meta name="theme-color" content="#070913" />
+
   <style>
     :root {
       --bg: #070913;
@@ -39,19 +48,21 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(7, 9, 19, 0.92);
+      background: rgba(7, 9, 19, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 11px 16px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .logo {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 900;
       letter-spacing: -0.5px;
+      white-space: nowrap;
     }
 
     .logo span { color: var(--cyan); }
@@ -62,11 +73,19 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .pill-btn {
-      border: none;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      background: var(--surface-2);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.35);
       border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 0.76rem;
+      padding: 6px 10px;
+      font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -74,6 +93,13 @@
     .pill-promote {
       background: linear-gradient(135deg, var(--pink), #ff6b6b);
       color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     /* Live Mood Banner */
@@ -101,7 +127,7 @@
     /* Stories */
     .stories-title {
       padding: 10px 16px 6px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.7px;
@@ -119,14 +145,14 @@
     .stories::-webkit-scrollbar { display: none; }
 
     .story {
-      flex: 0 0 84px;
+      flex: 0 0 76px;
       text-align: center;
       cursor: pointer;
     }
 
     .story-ring {
-      width: 66px;
-      height: 66px;
+      width: 62px;
+      height: 62px;
       margin: 0 auto 5px;
       border-radius: 50%;
       padding: 2.5px;
@@ -144,13 +170,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       border: 2px solid var(--bg);
     }
 
     .story span {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--text);
       white-space: nowrap;
@@ -158,7 +184,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Selector de Zona + Buscador */
+    /* Controls */
     .controls {
       padding: 0 16px 12px;
       display: grid;
@@ -180,7 +206,7 @@
       color: var(--muted);
       padding: 7px 6px;
       border-radius: 9px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -261,11 +287,6 @@
       margin-bottom: 10px;
     }
 
-    .lol-footer {
-      display: flex;
-      gap: 8px;
-    }
-
     .btn-mini {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
@@ -276,10 +297,11 @@
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
+      display: inline-block;
     }
 
-    /* Calculadora Semáforo del Dólar */
-    .fx-card {
+    /* Utilidades (Semáforo Dólar + Propinas) */
+    .tools-card {
       margin: 0 16px 18px;
       background: linear-gradient(145deg, #101930, #161b33);
       border: 1px solid rgba(0, 229, 255, 0.28);
@@ -287,33 +309,41 @@
       padding: 15px;
     }
 
+    .tool-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.28);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .tool-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tool-tab.active {
+      background: var(--cyan);
+      color: #070913;
+    }
+
     .fx-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .fx-head h3 {
-      font-size: 1rem;
-      font-weight: 900;
-      margin-bottom: 2px;
-    }
-
-    .fx-head small {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .fx-badge-ref {
-      background: rgba(0, 229, 255, 0.14);
-      color: var(--cyan);
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    .fx-head h3 { font-size: 0.98rem; font-weight: 900; margin-bottom: 2px; }
+    .fx-head small { font-size: 0.72rem; color: var(--muted); }
 
     .fx-grid {
       display: grid;
@@ -344,8 +374,32 @@
 
     .fx-input:focus { border-color: var(--cyan); }
 
+    .tip-pct-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tip-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tip-btn.active {
+      background: var(--yellow);
+      color: #070913;
+      border-color: var(--yellow);
+    }
+
     .fx-result {
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.24);
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 10px;
@@ -372,37 +426,13 @@
       line-height: 1.35;
     }
 
-    .fx-supergood {
-      background: rgba(6, 214, 160, 0.18);
-      border: 1px solid rgba(6, 214, 160, 0.6);
-      color: #9effe4;
-    }
+    .fx-supergood { background: rgba(6, 214, 160, 0.18); border: 1px solid rgba(6, 214, 160, 0.6); color: #9effe4; }
+    .fx-good { background: rgba(0, 229, 255, 0.14); border: 1px solid rgba(0, 229, 255, 0.45); color: #b8f6ff; }
+    .fx-regular { background: rgba(255, 209, 102, 0.14); border: 1px solid rgba(255, 209, 102, 0.45); color: #ffe7a8; }
+    .fx-bad { background: rgba(255, 146, 43, 0.16); border: 1px solid rgba(255, 146, 43, 0.5); color: #ffd0a6; }
+    .fx-superbad { background: rgba(255, 46, 99, 0.2); border: 1px solid rgba(255, 46, 99, 0.6); color: #ffb3c6; }
 
-    .fx-good {
-      background: rgba(0, 229, 255, 0.14);
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      color: #b8f6ff;
-    }
-
-    .fx-regular {
-      background: rgba(255, 209, 102, 0.14);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      color: #ffe7a8;
-    }
-
-    .fx-bad {
-      background: rgba(255, 146, 43, 0.16);
-      border: 1px solid rgba(255, 146, 43, 0.5);
-      color: #ffd0a6;
-    }
-
-    .fx-superbad {
-      background: rgba(255, 46, 99, 0.2);
-      border: 1px solid rgba(255, 46, 99, 0.6);
-      color: #ffb3c6;
-    }
-
-    /* Feed Principal */
+    /* Feed */
     .feed-header {
       padding: 2px 16px 10px;
       display: flex;
@@ -410,15 +440,8 @@
       align-items: center;
     }
 
-    .feed-header h2 {
-      font-size: 1.05rem;
-      font-weight: 900;
-    }
-
-    .feed-header small {
-      color: var(--cyan);
-      font-weight: 700;
-    }
+    .feed-header h2 { font-size: 1.05rem; font-weight: 900; }
+    .feed-header small { color: var(--cyan); font-weight: 700; }
 
     .feed {
       display: grid;
@@ -454,23 +477,9 @@
     .b-comedy { background: rgba(6, 214, 160, 0.16); color: var(--green); }
     .b-zone { background: rgba(255, 255, 255, 0.07); color: var(--muted); }
 
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 4px;
-    }
-
-    .card-info {
-      font-size: 0.78rem;
-      color: var(--yellow);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      font-size: 0.87rem;
-      color: #dbe3f8;
-      margin-bottom: 10px;
-    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .card-info { font-size: 0.78rem; color: var(--yellow); font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 0.87rem; color: #dbe3f8; margin-bottom: 10px; }
 
     .tip-pill {
       background: rgba(0, 229, 255, 0.07);
@@ -482,10 +491,7 @@
       margin-bottom: 12px;
     }
 
-    .card-btns {
-      display: flex;
-      gap: 8px;
-    }
+    .card-btns { display: flex; gap: 8px; }
 
     .btn-action {
       flex: 1;
@@ -507,19 +513,16 @@
       padding: 10px 12px;
     }
 
-    .btn-vote.active {
-      border-color: var(--pink);
-      color: #ff7ec0;
-    }
+    .btn-vote.active { border-color: var(--pink); color: #ff7ec0; }
+    .btn-primary { background: var(--green); color: #052018; }
+    .btn-vip { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; }
 
-    .btn-primary {
-      background: var(--green);
-      color: #052018;
-    }
-
-    .btn-vip {
-      background: linear-gradient(135deg, var(--pink), var(--purple));
-      color: #fff;
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 8px 16px 20px;
+      font-size: 0.74rem;
+      color: var(--muted);
     }
 
     /* Bottom Nav */
@@ -573,16 +576,8 @@
       border-top: 1px solid var(--border);
     }
 
-    .modal h3 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
-
-    .modal p {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
+    .modal h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .modal p { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
 
     .field {
       width: 100%;
@@ -594,29 +589,34 @@
       margin-bottom: 10px;
       font-size: 0.9rem;
     }
+
+    .hidden { display: none; }
   </style>
 </head>
 <body>
 
   <header>
     <div class="logo">loscabos<span>.</span><b>lol</b></div>
-    <button class="pill-btn pill-promote" onclick="openPromoteModal()">+ Subir Evento / Anuncio</button>
+    <div class="header-actions">
+      <button id="langToggle" class="lang-btn" onclick="toggleLang()">EN</button>
+      <button id="promoteBtn" class="pill-promote" onclick="openPromoteModal()">+ Anuncio</button>
+    </div>
   </header>
 
   <div class="live-bar">
     <div class="pulse"></div>
-    <div id="liveAdvice">Cargando recomendación según la hora en Los Cabos...</div>
+    <div id="liveAdvice"></div>
   </div>
 
-  <div class="stories-title">⚡ Lo más movido hoy</div>
+  <div class="stories-title" id="storiesTitle">⚡ Lo más movido hoy</div>
   <div class="stories">
     <div class="story" onclick="quickFilter('nightlife')">
       <div class="story-ring"><div class="story-inner">🍸</div></div>
-      <span>Antros VIP</span>
+      <span id="stNight">Antros</span>
     </div>
     <div class="story" onclick="quickFilter('tours')">
       <div class="story-ring"><div class="story-inner">🚤</div></div>
-      <span>El Arco</span>
+      <span id="stTours">El Arco</span>
     </div>
     <div class="story" onclick="quickFilter('comedia')">
       <div class="story-ring"><div class="story-inner">🎤</div></div>
@@ -626,15 +626,15 @@
       <div class="story-ring"><div class="story-inner">🎧</div></div>
       <span>Pool Party</span>
     </div>
-    <div class="story" onclick="openGuestlistModal('Noche de Fiesta en Cabo')">
-      <div class="story-ring"><div class="story-inner">🎟️</div></div>
-      <span>Guestlist</span>
+    <div class="story" onclick="document.getElementById('toolsSection').scrollIntoView({behavior:'smooth'})">
+      <div class="story-ring"><div class="story-inner">💵</div></div>
+      <span id="stFx">Dólar</span>
     </div>
   </div>
 
   <div class="controls">
     <div class="zone-tabs">
-      <button class="zone-btn active" onclick="setZone('all', this)">Todo Cabo</button>
+      <button class="zone-btn active" id="zAll" onclick="setZone('all', this)">Todo Cabo</button>
       <button class="zone-btn" onclick="setZone('CSL', this)">Cabo San Lucas</button>
       <button class="zone-btn" onclick="setZone('SJC', this)">San José</button>
     </div>
@@ -642,99 +642,144 @@
   </div>
 
   <div class="chips" id="chips">
-    <button class="chip active" data-cat="todos">✨ Todos</button>
-    <button class="chip" data-cat="nightlife">🍸 Vida Nocturna</button>
-    <button class="chip" data-cat="tours">🚤 Tours</button>
-    <button class="chip" data-cat="eventos">🎉 Eventos</button>
-    <button class="chip" data-cat="comedia">🎤 Comediantes</button>
+    <button class="chip active" data-cat="todos" id="cAll">✨ Todos</button>
+    <button class="chip" data-cat="nightlife" id="cNight">🍸 Vida Nocturna</button>
+    <button class="chip" data-cat="tours" id="cTours">🚤 Tours</button>
+    <button class="chip" data-cat="eventos" id="cEvents">🎉 Eventos</button>
+    <button class="chip" data-cat="comedia" id="cComedy">🎤 Comediantes</button>
   </div>
 
   <div class="lol-box">
     <div class="lol-head">
-      <span>😂 Realidad sin filtro en Cabo</span>
-      <button class="btn-mini" onclick="nextJoke()">Siguiente ↻</button>
+      <span id="lolTitle">😂 Realidad sin filtro en Cabo</span>
+      <button class="btn-mini" id="nextJokeBtn" onclick="nextJoke()">Siguiente ↻</button>
     </div>
     <p id="jokeText"></p>
-    <div class="lol-footer">
-      <a id="jokeWaShare" class="btn-mini" target="_blank" rel="noopener">📲 Mandar al grupo de WhatsApp</a>
-    </div>
+    <a id="jokeWaShare" class="btn-mini" target="_blank" rel="noopener">📲 Mandar a WhatsApp</a>
   </div>
 
-  <!-- CALCULADORA SEMÁFORO DEL DÓLAR -->
-  <section class="fx-card" id="fxTool">
-    <div class="fx-head">
-      <div>
-        <h3>💵 Semáforo del Dólar en Cabo</h3>
-        <small>Ref. ideal hoy: <b>$19.85 MXN</b> (Bancos compra: ~$18.80–$19.25)</small>
-      </div>
-      <span class="fx-badge-ref">USD ↔ MXN</span>
+  <!-- UTILIDADES: SEMÁFORO DEL DÓLAR + PROPINAS -->
+  <section class="tools-card" id="toolsSection">
+    <div class="tool-tabs">
+      <button class="tool-tab active" id="tabFx" onclick="switchTool('fx')">💵 Semáforo Dólar</button>
+      <button class="tool-tab" id="tabTip" onclick="switchTool('tip')">🧾 Propinas / Cuenta</button>
     </div>
 
-    <div class="fx-grid">
-      <div>
-        <label class="fx-label" for="fxUsd">¿Cuántos dólares (USD)?</label>
-        <input id="fxUsd" class="fx-input" type="number" value="100" min="1" step="1" oninput="calcFX()" />
+    <!-- Panel Dólar -->
+    <div id="panelFx">
+      <div class="fx-head">
+        <div>
+          <h3 id="fxHeading">Semáforo del Dólar en Cabo</h3>
+          <small id="fxRefText">Ref. ideal hoy: <b>$19.85 MXN</b> (USD ↔ MXN)</small>
+        </div>
       </div>
-      <div>
-        <label class="fx-label" for="fxRate">A cuánto te lo toman (MXN)</label>
-        <input id="fxRate" class="fx-input" type="number" value="18.50" min="1" max="30" step="0.10" oninput="calcFX()" />
+      <div class="fx-grid">
+        <div>
+          <label class="fx-label" for="fxUsd" id="lblUsd">¿Cuántos dólares (USD)?</label>
+          <input id="fxUsd" class="fx-input" type="number" value="100" min="1" step="1" oninput="calcFX()" />
+        </div>
+        <div>
+          <label class="fx-label" for="fxRate" id="lblRate">¿A cuánto te lo toman?</label>
+          <input id="fxRate" class="fx-input" type="number" value="18.50" min="1" max="30" step="0.10" oninput="calcFX()" />
+        </div>
       </div>
+      <div class="fx-result">
+        <div class="fx-row">
+          <span id="lblGet">Recibes / te descuentan:</span>
+          <strong id="fxTotalMxn">$1,850 MXN</strong>
+        </div>
+        <div class="fx-row sub">
+          <span id="lblIdeal">Valor ideal ($19.85):</span>
+          <span id="fxIdealMxn">$1,985 MXN</span>
+        </div>
+        <div class="fx-row sub">
+          <span id="lblDiff">Diferencia:</span>
+          <span id="fxDiffMxn">-$135 MXN</span>
+        </div>
+      </div>
+      <div id="fxVerdict" class="fx-verdict fx-good"></div>
     </div>
 
-    <div class="fx-result">
-      <div class="fx-row">
-        <span>Recibes / te descuentan:</span>
-        <strong id="fxTotalMxn">$1,850 MXN</strong>
+    <!-- Panel Propinas -->
+    <div id="panelTip" class="hidden">
+      <div class="fx-head">
+        <div>
+          <h3 id="tipHeading">Calculadora de Propina</h3>
+          <small id="tipSub">Divide la cuenta entre amigos sin hacer filas mentales</small>
+        </div>
       </div>
-      <div class="fx-row sub">
-        <span>Valor real ideal ($19.85):</span>
-        <span id="fxIdealMxn">$1,985 MXN</span>
+      <div class="fx-grid">
+        <div>
+          <label class="fx-label" for="tipBill" id="lblBill">Total de la cuenta</label>
+          <input id="tipBill" class="fx-input" type="number" value="1200" min="1" oninput="calcTip()" />
+        </div>
+        <div>
+          <label class="fx-label" for="tipPeople" id="lblPeople">Personas</label>
+          <input id="tipPeople" class="fx-input" type="number" value="2" min="1" max="50" oninput="calcTip()" />
+        </div>
       </div>
-      <div class="fx-row sub">
-        <span>Diferencia:</span>
-        <span id="fxDiffMxn">-$135 MXN</span>
+      <div class="tip-pct-row">
+        <button class="tip-btn" onclick="setTipPct(10, this)">10%</button>
+        <button class="tip-btn active" onclick="setTipPct(15, this)">15%</button>
+        <button class="tip-btn" onclick="setTipPct(20, this)">20%</button>
+      </div>
+      <div class="fx-result">
+        <div class="fx-row">
+          <span id="lblPerPerson">Por persona (con propina):</span>
+          <strong id="tipPerPerson">$690</strong>
+        </div>
+        <div class="fx-row sub">
+          <span id="lblTipAmt">Propina total:</span>
+          <span id="tipAmount">$180</span>
+        </div>
+        <div class="fx-row sub">
+          <span id="lblGrand">Total final:</span>
+          <span id="tipTotal">$1,380</span>
+        </div>
       </div>
     </div>
-
-    <div id="fxVerdict" class="fx-verdict fx-good"></div>
   </section>
 
   <div class="feed-header">
-    <h2>Cartelera y Planes Top</h2>
+    <h2 id="feedTitle">Cartelera y Planes Top</h2>
     <small id="countLabel"></small>
   </div>
 
   <main class="feed" id="feed"></main>
 
+  <footer>
+    loscabos.lol © 2026 · Los Cabos, B.C.S., México
+  </footer>
+
   <nav class="nav">
-    <button class="active" onclick="navSelect('todos', this)"><span>🔥</span>Top</button>
-    <button onclick="navSelect('nightlife', this)"><span>🍸</span>Antros</button>
-    <button onclick="navSelect('tours', this)"><span>🚤</span>Tours</button>
-    <button onclick="navSelect('eventos', this)"><span>🎉</span>Eventos</button>
-    <button onclick="navSelect('comedia', this)"><span>🎤</span>Comedia</button>
+    <button class="active" onclick="navSelect('todos', this)"><span>🔥</span><em id="nTop" style="font-style:normal">Top</em></button>
+    <button onclick="navSelect('nightlife', this)"><span>🍸</span><em id="nNight" style="font-style:normal">Antros</em></button>
+    <button onclick="navSelect('tours', this)"><span>🚤</span><em id="nTours" style="font-style:normal">Tours</em></button>
+    <button onclick="navSelect('eventos', this)"><span>🎉</span><em id="nEvents" style="font-style:normal">Eventos</em></button>
+    <button onclick="navSelect('comedia', this)"><span>🎤</span><em id="nComedy" style="font-style:normal">Comedia</em></button>
   </nav>
 
-  <!-- Modal Guestlist / Reserva Rápida -->
+  <!-- Modal Guestlist -->
   <div class="modal-bg" id="guestModal" onclick="if(event.target===this) closeModals()">
     <div class="modal">
       <h3 id="guestTitle">Guestlist / Info Rápida 🎟️</h3>
-      <p>Armamos tu mensaje directo para apartar lugar o pedir precios sin filas.</p>
+      <p id="guestDesc">Armamos tu mensaje directo para apartar lugar o pedir precios sin filas.</p>
       <input id="gName" class="field" type="text" placeholder="Tu nombre o grupo" />
       <input id="gPax" class="field" type="number" min="1" placeholder="¿Cuántas personas van? (ej. 4)" />
-      <button class="btn-action btn-vip" style="width:100%;" onclick="sendGuestlist()">Enviar por WhatsApp</button>
-      <button class="btn-action btn-vote" style="width:100%;margin-top:8px;" onclick="closeModals()">Cancelar</button>
+      <button class="btn-action btn-vip" style="width:100%;" onclick="sendGuestlist()" id="guestSendBtn">Enviar por WhatsApp</button>
+      <button class="btn-action btn-vote" style="width:100%;margin-top:8px;" onclick="closeModals()" id="guestCancelBtn">Cancelar</button>
     </div>
   </div>
 
-  <!-- Modal Anúnciate / Sube tu evento o show -->
+  <!-- Modal Anuncio -->
   <div class="modal-bg" id="promoteModal" onclick="if(event.target===this) closeModals()">
     <div class="modal">
-      <h3>Publica tu Antro, Tour, Evento o Show 🚀</h3>
-      <p>¿Organizas fiestas, tienes lanchas/tours o eres comediante en Los Cabos? Mándanos los datos:</p>
+      <h3 id="promTitle">Publica tu Antro, Tour, Evento o Show 🚀</h3>
+      <p id="promDesc">¿Organizas fiestas, tienes lanchas/tours o eres comediante en Los Cabos? Mándanos los datos:</p>
       <input id="pBusiness" class="field" type="text" placeholder="Nombre del negocio, evento o comediante" />
       <input id="pType" class="field" type="text" placeholder="Categoría (Antro, Tour, Evento, Comedia)" />
-      <button class="btn-action btn-primary" style="width:100%;" onclick="sendPromote()">Publicar vía WhatsApp</button>
-      <button class="btn-action btn-vote" style="width:100%;margin-top:8px;" onclick="closeModals()">Cerrar</button>
+      <button class="btn-action btn-primary" style="width:100%;" onclick="sendPromote()" id="promSendBtn">Publicar vía WhatsApp</button>
+      <button class="btn-action btn-vote" style="width:100%;margin-top:8px;" onclick="closeModals()" id="promCloseBtn">Cerrar</button>
     </div>
   </div>
 
@@ -744,183 +789,227 @@
 
     const data = [
       {
-        id: "squid-roe",
-        cat: "nightlife",
-        zone: "CSL",
-        badge: "Vida Nocturna",
-        badgeClass: "b-night",
+        id: "squid-roe", cat: "nightlife", zone: "CSL", badgeClass: "b-night",
+        badge: { es: "Vida Nocturna", en: "Nightlife" },
         title: "El Squid Roe",
-        info: "⏰ 9:00 PM – 3:00 AM · Centro Cabo San Lucas",
-        desc: "Tres pisos de fiesta sin freno. Entras por una cerveza y terminas bailando arriba de las mesas con gente de todo el mundo.",
-        tip: "Tip local: Sin código de vestimenta estricto; llega antes de las 11 PM para evitar fila larga.",
+        info: { es: "⏰ 9:00 PM – 3:00 AM · Centro CSL", en: "⏰ 9:00 PM – 3:00 AM · Downtown CSL" },
+        desc: { es: "Tres pisos de fiesta sin freno. Entras por una cerveza y terminas bailando arriba de las mesas con gente de todo el mundo.", en: "Three floors of non-stop party. Walk in for one beer, end up dancing on the tables with people from everywhere." },
+        tip: { es: "Tip local: Sin dress code estricto; llega antes de las 11 PM para evitar fila larga.", en: "Local tip: Casual dress code; arrive before 11 PM to beat the line." },
         ctaType: "vip"
       },
       {
-        id: "mandala-csl",
-        cat: "nightlife",
-        zone: "CSL",
-        badge: "Vida Nocturna",
-        badgeClass: "b-night",
+        id: "mandala-csl", cat: "nightlife", zone: "CSL", badgeClass: "b-night",
+        badge: { es: "Vida Nocturna", en: "Nightlife" },
         title: "Mandala Los Cabos",
-        info: "⏰ 10:30 PM – 3:00 AM · Zona de Antros CSL",
-        desc: "DJs en vivo, producción de luces y ambiente VIP en el corazón de la fiesta de San Lucas.",
-        tip: "Tip local: Dress code casual elegante (evita sandalias de playa o gorras).",
+        info: { es: "⏰ 10:30 PM – 3:00 AM · Zona de Antros CSL", en: "⏰ 10:30 PM – 3:00 AM · Party Strip CSL" },
+        desc: { es: "DJs en vivo, producción de luces y ambiente VIP en el corazón de la fiesta de San Lucas.", en: "Live DJs, neon visuals and VIP bottle service right in the heart of Cabo San Lucas." },
+        tip: { es: "Tip local: Dress code casual elegante (evita sandalias de playa o gorras).", en: "Local tip: Dress to impress (skip flip-flops and beachwear)." },
         ctaType: "vip"
       },
       {
-        id: "mango-deck",
-        cat: "nightlife",
-        zone: "CSL",
-        badge: "Beach Club & Fiesta",
-        badgeClass: "b-night",
-        title: "Mango Deck (Playa El Médano)",
-        info: "⏰ 12:00 PM – 7:00 PM · Frente al Arco",
-        desc: "La fiesta de día por excelencia en Cabo: concursos, DJs en la arena y vista directa a Land's End.",
-        tip: "Tip local: El ambiente se prende fuerte a partir de las 3:00 PM.",
+        id: "mango-deck", cat: "nightlife", zone: "CSL", badgeClass: "b-night",
+        badge: { es: "Beach Club & Fiesta", en: "Day Party" },
+        title: "Mango Deck (El Médano)",
+        info: { es: "⏰ 12:00 PM – 7:00 PM · Frente al Arco", en: "⏰ 12:00 PM – 7:00 PM · Facing The Arch" },
+        desc: { es: "La fiesta de día por excelencia en Cabo: concursos, DJs en la arena y vista directa a Land's End.", en: "Cabo's iconic beach party: DJs on the sand, wild contests, and direct views of Land's End." },
+        tip: { es: "Tip local: El ambiente se prende fuerte a partir de las 3:00 PM.", en: "Local tip: Peak energy kicks in around 3:00 PM." },
         ctaType: "vip"
       },
       {
-        id: "arco-glass",
-        cat: "tours",
-        zone: "CSL",
-        badge: "Tour Top",
-        badgeClass: "b-tour",
+        id: "arco-glass", cat: "tours", zone: "CSL", badgeClass: "b-tour",
+        badge: { es: "Tour Top", en: "Top Tour" },
         title: "Tour al Arco + Playa del Amor",
-        info: "🚤 Salidas cada hora · Marina Cabo San Lucas",
-        desc: "Paseo en lancha fondo de cristal, lobos marinos, Pelícano y parada para fotos en El Arco.",
-        tip: "Tip local: Ve antes de las 11 AM para que el mar esté más calmado y salgan mejores fotos.",
+        info: { es: "🚤 Salidas cada hora · Marina CSL", en: "🚤 Hourly departures · CSL Marina" },
+        desc: { es: "Paseo en lancha fondo de cristal, lobos marinos, Pelícano y parada para fotos en El Arco.", en: "Glass-bottom boat tour, sea lions, Pelican Rock and photo stop right at The Arch." },
+        tip: { es: "Tip local: Ve antes de las 11 AM para que el mar esté más calmado.", en: "Local tip: Go before 11 AM for calmer water and clearer photos." },
         ctaType: "normal"
       },
       {
-        id: "atv-desert",
-        cat: "tours",
-        zone: "SJC",
-        badge: "Aventura",
-        badgeClass: "b-tour",
+        id: "atv-desert", cat: "tours", zone: "SJC", badgeClass: "b-tour",
+        badge: { es: "Aventura", en: "Adventure" },
         title: "Tour RZR / ATV Desierto y Playa",
-        info: "🏜️ Salidas mañana y tarde · Corredor / SJC",
-        desc: "Recorrido guiado por arroyos, dunas y miradores del Mar de Cortés.",
-        tip: "Tip local: Lleva lentes oscuros y bandana para el polvo del desierto.",
+        info: { es: "🏜️ Salidas mañana y tarde · Corredor / SJC", en: "🏜️ Morning & afternoon · Corridor / SJC" },
+        desc: { es: "Recorrido guiado por arroyos, dunas y miradores del Mar de Cortés.", en: "Guided ride across desert arroyos, dunes, and Sea of Cortez viewpoints." },
+        tip: { es: "Tip local: Lleva lentes oscuros y bandana para el polvo.", en: "Local tip: Bring sunglasses and a bandana for the dust." },
         ctaType: "normal"
       },
       {
-        id: "sjc-art-night",
-        cat: "eventos",
-        zone: "SJC",
-        badge: "Evento Semanal",
-        badgeClass: "b-event",
-        title: "Noches de Galerías, Mezcal y Rooftops",
-        info: "🎶 Jueves a Sábado · Distrito del Arte, San José",
-        desc: "Música en vivo, coctelería de autor y ambiente relajado antes de seguir la fiesta.",
-        tip: "Tip local: Ideal para empezar la noche en San José antes de bajar a San Lucas.",
+        id: "sjc-art-night", cat: "eventos", zone: "SJC", badgeClass: "b-event",
+        badge: { es: "Evento Semanal", en: "Weekly Event" },
+        title: "Galerías, Mezcal y Rooftops",
+        info: { es: "🎶 Jueves a Sábado · Distrito del Arte, SJC", en: "🎶 Thu–Sat · Art District, SJC" },
+        desc: { es: "Música en vivo, coctelería de autor y ambiente relajado antes de seguir la fiesta.", en: "Live music, craft cocktails, and rooftop vibes in San José's historic center." },
+        tip: { es: "Tip local: Ideal para empezar la noche antes de bajar a San Lucas.", en: "Local tip: Great warm-up spot before heading to San Lucas." },
         ctaType: "normal"
       },
       {
-        id: "standup-cabos",
-        cat: "comedia",
-        zone: "CSL",
-        badge: "Comediantes",
-        badgeClass: "b-comedy",
-        title: "Stand-Up Comedy Night: Gringos vs. Locales",
-        info: "🎤 Cartelera en vivo · Cabo San Lucas y San José",
-        desc: "Comediantes locales e invitados tirando humor real sobre vivir y turistear en Los Cabos.",
-        tip: "¿Eres comediante o tienes foro? Toca '+ Subir Evento' arriba para anunciar tu fecha.",
+        id: "standup-cabos", cat: "comedia", zone: "CSL", badgeClass: "b-comedy",
+        badge: { es: "Comediantes", en: "Comedy" },
+        title: "Stand-Up Comedy Night (ES / EN)",
+        info: { es: "🎤 Cartelera en vivo · CSL y SJC", en: "🎤 Live shows · CSL & SJC" },
+        desc: { es: "Comediantes locales e invitados tirando humor real sobre vivir y turistear en Los Cabos.", en: "Local and touring comics roasting life, tourists, and Cabo culture." },
+        tip: { es: "¿Eres comediante o tienes foro? Toca '+ Anuncio' arriba.", en: "Are you a comic or venue? Tap '+ Ad' at the top." },
         ctaType: "vip"
-      },
-      {
-        id: "open-mic-sjc",
-        cat: "comedia",
-        zone: "SJC",
-        badge: "Comedia & Show",
-        badgeClass: "b-comedy",
-        title: "Noche de Micrófono Abierto & Improv",
-        info: "🎭 Todos los fines de semana · San José del Cabo",
-        desc: "Talento local probando rutinas nuevas, buena comida y cheve fría.",
-        tip: "Espacio disponible para patrocinadores y fechas especiales.",
-        ctaType: "normal"
       }
     ];
 
-    const jokes = [
-      'Turista: "¿Cuánto hago de San José a San Lucas?" Local: "20 minutitos." (50 minutos después en el tráfico de la Transpeninsular).',
-      'Gringo viendo tacos a $45: "¡Qué caro!" → Se da cuenta que son pesos: "Dame 12 órdenes y una margarita".',
-      'Turista nacional pidiendo Uber en el aeropuerto: modo supervivencia entre 15 taxistas ofreciéndote "Suburban VIP".',
-      'Reservar hotel en San José pensando que puedes caminar a El Squid Roe... clásicos 32 km de desierto.',
-      'Tarifa Nacional: $790 MXN. Tarifa Extranjero: $890 MXN. Tarifa si dices "My friend, how much?" antes de hablar español: $1,500 MXN.'
-    ];
+    const jokes = {
+      es: [
+        'Turista: "¿Cuánto hago de San José a San Lucas?" Local: "20 minutitos." (50 minutos después en el tráfico de la Transpeninsular).',
+        'Gringo viendo tacos a $45: "¡Qué caro!" → Se da cuenta que son pesos: "Dame 12 órdenes y una margarita".',
+        'Turista nacional pidiendo Uber en el aeropuerto: modo supervivencia entre 15 taxistas ofreciéndote "Suburban VIP".',
+        'Reservar hotel en San José pensando que puedes caminar a El Squid Roe... clásicos 32 km de desierto.',
+        'Tarifa Nacional: $790 MXN. Tarifa Extranjero: $890 MXN. Si preguntas "How much?" antes de hablar español: $1,500 MXN.'
+      ],
+      en: [
+        'Tourist: "How far is Cabo San Lucas?" Local: "Just 20 minutes." (Arrives 50 minutes later sweating on Highway 1).',
+        'Seeing tacos for $45: "Whoa, too pricey!" → Realizes it is pesos: "Give me 12 orders and a margarita."',
+        'Booking a hotel in San José thinking you can walk to Squid Roe... classic 20-mile desert surprise.',
+        'Trying to catch an Uber at SJD airport: instant boss fight with 15 guys offering "VIP private SUV."'
+      ]
+    };
 
     const state = {
+      lang: "es",
       cat: "todos",
       zone: "all",
       jokeIdx: 0,
+      tipPct: 15,
       selectedItem: "",
       votes: JSON.parse(localStorage.getItem("loscabos_votes") || "{}")
     };
 
+    function toggleLang() {
+      state.lang = state.lang === "es" ? "en" : "es";
+      const en = state.lang === "en";
+      document.getElementById("langToggle").textContent = en ? "ES" : "EN";
+      document.getElementById("promoteBtn").textContent = en ? "+ Ad / Event" : "+ Anuncio";
+      document.getElementById("storiesTitle").textContent = en ? "⚡ Trending today" : "⚡ Lo más movido hoy";
+      document.getElementById("stNight").textContent = en ? "Clubs" : "Antros";
+      document.getElementById("stTours").textContent = en ? "The Arch" : "El Arco";
+      document.getElementById("stFx").textContent = en ? "FX Rate" : "Dólar";
+      document.getElementById("zAll").textContent = en ? "All Cabo" : "Todo Cabo";
+      document.getElementById("searchInput").placeholder = en ? "Search club, tour, event, comedy..." : "Buscar antro, tour, evento, comediante...";
+      document.getElementById("cAll").textContent = en ? "✨ All" : "✨ Todos";
+      document.getElementById("cNight").textContent = en ? "🍸 Nightlife" : "🍸 Vida Nocturna";
+      document.getElementById("cTours").textContent = en ? "🚤 Tours" : "🚤 Tours";
+      document.getElementById("cEvents").textContent = en ? "🎉 Events" : "🎉 Eventos";
+      document.getElementById("cComedy").textContent = en ? "🎤 Comedy" : "🎤 Comediantes";
+      document.getElementById("lolTitle").textContent = en ? "😂 Unfiltered Cabo Reality" : "😂 Realidad sin filtro en Cabo";
+      document.getElementById("nextJokeBtn").textContent = en ? "Next ↻" : "Siguiente ↻";
+      document.getElementById("tabFx").textContent = en ? "💵 Dollar Check" : "💵 Semáforo Dólar";
+      document.getElementById("tabTip").textContent = en ? "🧾 Tip / Split" : "🧾 Propinas / Cuenta";
+      document.getElementById("fxHeading").textContent = en ? "Cabo Dollar Rate Check" : "Semáforo del Dólar en Cabo";
+      document.getElementById("lblUsd").textContent = en ? "How many USD?" : "¿Cuántos dólares (USD)?";
+      document.getElementById("lblRate").textContent = en ? "Rate offered (MXN)" : "¿A cuánto te lo toman?";
+      document.getElementById("lblGet").textContent = en ? "You get / charged:" : "Recibes / te descuentan:";
+      document.getElementById("lblIdeal").textContent = en ? "Ideal value ($19.85):" : "Valor ideal ($19.85):";
+      document.getElementById("lblDiff").textContent = en ? "Difference:" : "Diferencia:";
+      document.getElementById("tipHeading").textContent = en ? "Tip & Split Calculator" : "Calculadora de Propina";
+      document.getElementById("tipSub").textContent = en ? "Split the bill with friends fast" : "Divide la cuenta entre amigos sin hacer filas mentales";
+      document.getElementById("lblBill").textContent = en ? "Bill total" : "Total de la cuenta";
+      document.getElementById("lblPeople").textContent = en ? "People" : "Personas";
+      document.getElementById("lblPerPerson").textContent = en ? "Per person (with tip):" : "Por persona (con propina):";
+      document.getElementById("lblTipAmt").textContent = en ? "Total tip:" : "Propina total:";
+      document.getElementById("lblGrand").textContent = en ? "Grand total:" : "Total final:";
+      document.getElementById("feedTitle").textContent = en ? "Top Spots & Events" : "Cartelera y Planes Top";
+      document.getElementById("nNight").textContent = en ? "Clubs" : "Antros";
+      document.getElementById("nEvents").textContent = en ? "Events" : "Eventos";
+      document.getElementById("nComedy").textContent = en ? "Comedy" : "Comedia";
+      updateLiveBar();
+      renderJoke();
+      calcFX();
+      renderFeed();
+    }
+
     function updateLiveBar() {
       const h = new Date().getHours();
+      const en = state.lang === "en";
       const el = document.getElementById("liveAdvice");
       if (h >= 6 && h < 14) {
-        el.innerHTML = "<b>Modo Mañana:</b> Ideal para tour al Arco o curar la cruda con chilaquiles.";
+        el.innerHTML = en ? "<b>Morning Mode:</b> Best time for The Arch boat tour or chilaquiles." : "<b>Modo Mañana:</b> Ideal para tour al Arco o curar la cruda con chilaquiles.";
       } else if (h >= 14 && h < 20) {
-        el.innerHTML = "<b>Modo Tarde:</b> Hora de beach club en El Médano y precopeo en la Marina.";
+        el.innerHTML = en ? "<b>Afternoon Mode:</b> Beach club hours at Medano & Marina sunset." : "<b>Modo Tarde:</b> Hora de beach club en El Médano y precopeo en la Marina.";
       } else if (h >= 20 || h < 3) {
-        el.innerHTML = "<b>Modo Fiesta Activo:</b> Antros, rooftops y shows de comedia encendidos.";
+        el.innerHTML = en ? "<b>Party Mode ON:</b> Clubs, rooftops & comedy nights live now." : "<b>Modo Fiesta Activo:</b> Antros, rooftops y shows de comedia encendidos.";
       } else {
-        el.innerHTML = "<b>Modo After / Madrugada:</b> Hora de tacos bajadores y pedir transporte seguro.";
+        el.innerHTML = en ? "<b>After Hours:</b> Late-night street tacos & safe rides." : "<b>Modo After / Madrugada:</b> Hora de tacos bajadores y pedir transporte seguro.";
       }
     }
 
     function renderJoke() {
-      const txt = jokes[state.jokeIdx];
+      const arr = jokes[state.lang];
+      const txt = arr[state.jokeIdx % arr.length];
       document.getElementById("jokeText").textContent = txt;
-      document.getElementById("jokeWaShare").href =
-        "https://wa.me/?text=" + encodeURIComponent("😂 " + txt + " — Más en https://loscabos.lol");
+      document.getElementById("jokeWaShare").textContent = state.lang === "en" ? "📲 Share on WhatsApp" : "📲 Mandar a WhatsApp";
+      document.getElementById("jokeWaShare").href = "https://wa.me/?text=" + encodeURIComponent("😂 " + txt + " — https://loscabos.lol");
     }
 
     function nextJoke() {
-      state.jokeIdx = (state.jokeIdx + 1) % jokes.length;
+      state.jokeIdx++;
       renderJoke();
+    }
+
+    function switchTool(which) {
+      document.getElementById("tabFx").classList.toggle("active", which === "fx");
+      document.getElementById("tabTip").classList.toggle("active", which === "tip");
+      document.getElementById("panelFx").classList.toggle("hidden", which !== "fx");
+      document.getElementById("panelTip").classList.toggle("hidden", which !== "tip");
     }
 
     function calcFX() {
       const usd = Math.max(0, parseFloat(document.getElementById("fxUsd").value) || 0);
       const rate = parseFloat(document.getElementById("fxRate").value) || 0;
+      const en = state.lang === "en";
 
       const totalMxn = usd * rate;
       const idealMxn = usd * IDEAL_RATE;
       const diff = totalMxn - idealMxn;
 
-      document.getElementById("fxTotalMxn").textContent =
-        "$" + totalMxn.toLocaleString("es-MX", { maximumFractionDigits: 0 }) + " MXN";
-      document.getElementById("fxIdealMxn").textContent =
-        "$" + idealMxn.toLocaleString("es-MX", { maximumFractionDigits: 0 }) + " MXN";
-      document.getElementById("fxDiffMxn").textContent =
-        (diff >= 0 ? "+" : "-") + "$" + Math.abs(diff).toLocaleString("es-MX", { maximumFractionDigits: 0 }) + " MXN";
+      document.getElementById("fxTotalMxn").textContent = "$" + totalMxn.toLocaleString("es-MX", { maximumFractionDigits: 0 }) + " MXN";
+      document.getElementById("fxIdealMxn").textContent = "$" + idealMxn.toLocaleString("es-MX", { maximumFractionDigits: 0 }) + " MXN";
+      document.getElementById("fxDiffMxn").textContent = (diff >= 0 ? "+" : "-") + "$" + Math.abs(diff).toLocaleString("es-MX", { maximumFractionDigits: 0 }) + " MXN";
 
       const v = document.getElementById("fxVerdict");
       if (rate >= 19.00) {
         v.className = "fx-verdict fx-supergood";
-        v.innerHTML = "<b>🟢 SÚPER BIEN:</b> Excelente tipo de cambio en Cabo. ¡Aprovéchalo sin dudarlo!";
+        v.innerHTML = en ? "<b>🟢 SUPER GOOD:</b> Awesome exchange rate in Cabo. Go for it!" : "<b>🟢 SÚPER BIEN:</b> Excelente tipo de cambio en Cabo. ¡Aprovéchalo sin dudarlo!";
       } else if (rate >= 18.00) {
         v.className = "fx-verdict fx-good";
-        v.innerHTML = "<b>🔵 BIEN:</b> Buen rango para pagar en efectivo en zonas turísticas, bares y tours.";
+        v.innerHTML = en ? "<b>🔵 GOOD:</b> Fair rate for paying cash at bars, clubs and tours." : "<b>🔵 BIEN:</b> Buen rango para pagar en efectivo en zonas turísticas, bares y tours.";
       } else if (rate >= 17.00) {
         v.className = "fx-verdict fx-regular";
-        v.innerHTML = "<b>🟡 REGULAR:</b> Aceptable si estás en apuros, pero si tienes pesos o tarjeta (cobrando en MXN) te ahorras la diferencia.";
+        v.innerHTML = en ? "<b>🟡 FAIR:</b> Okay in a pinch, but paying in MXN or card (in MXN) saves you money." : "<b>🟡 REGULAR:</b> Aceptable si estás en apuros, pero si tienes pesos o tarjeta (cobrando en MXN) te ahorras la diferencia.";
       } else if (rate >= 15.00) {
         v.className = "fx-verdict fx-bad";
-        v.innerHTML = "<b>🟠 MAL:</b> Te lo están tomando muy castigado. Mejor paga en pesos (MXN) o busca otra opción.";
+        v.innerHTML = en ? "<b>🟠 BAD:</b> Poor rate. Better pay in pesos (MXN) or check another spot." : "<b>🟠 MAL:</b> Te lo están tomando muy castigado. Mejor paga en pesos (MXN) o busca otra opción.";
       } else {
         v.className = "fx-verdict fx-superbad";
-        v.innerHTML = "<b>🔴 SÚPER MAL:</b> ¡No aceptes ese cambio! Te están quitando demasiado por tus dólares. Paga en MXN o usa cajero bancario.";
+        v.innerHTML = en ? "<b>🔴 SUPER BAD:</b> Skip that rate! Use MXN cash or a bank ATM." : "<b>🔴 SÚPER MAL:</b> ¡No aceptes ese cambio! Te están quitando demasiado por tus dólares. Paga en MXN o usa cajero bancario.";
       }
     }
 
+    function setTipPct(pct, btn) {
+      state.tipPct = pct;
+      document.querySelectorAll(".tip-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      calcTip();
+    }
+
+    function calcTip() {
+      const bill = Math.max(0, parseFloat(document.getElementById("tipBill").value) || 0);
+      const people = Math.max(1, parseInt(document.getElementById("tipPeople").value, 10) || 1);
+      const tip = bill * (state.tipPct / 100);
+      const total = bill + tip;
+      const perPerson = total / people;
+
+      document.getElementById("tipAmount").textContent = "$" + tip.toLocaleString("es-MX", { maximumFractionDigits: 0 });
+      document.getElementById("tipTotal").textContent = "$" + total.toLocaleString("es-MX", { maximumFractionDigits: 0 });
+      document.getElementById("tipPerPerson").textContent = "$" + perPerson.toLocaleString("es-MX", { maximumFractionDigits: 0 });
+    }
+
     function toggleVote(id) {
-      if (!state.votes[id]) {
-        state.votes[id] = { count: Math.floor(Math.random() * 20) + 9, liked: false };
-      }
+      if (!state.votes[id]) state.votes[id] = { count: Math.floor(Math.random() * 20) + 9, liked: false };
       state.votes[id].liked = !state.votes[id].liked;
       state.votes[id].count += state.votes[id].liked ? 1 : -1;
       localStorage.setItem("loscabos_votes", JSON.stringify(state.votes));
@@ -929,68 +1018,57 @@
 
     function renderFeed() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const l = state.lang;
       const list = data.filter(function (item) {
         const okCat = state.cat === "todos" || item.cat === state.cat;
         const okZone = state.zone === "all" || item.zone === state.zone;
-        const okSearch =
-          !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q) ||
-          item.tip.toLowerCase().includes(q);
+        const okSearch = !q || item.title.toLowerCase().includes(q) || item.desc[l].toLowerCase().includes(q);
         return okCat && okZone && okSearch;
       });
 
-      document.getElementById("countLabel").textContent = list.length + " opciones";
+      document.getElementById("countLabel").textContent = list.length + (l === "en" ? " spots" : " opciones");
       const feed = document.getElementById("feed");
 
       if (!list.length) {
-        feed.innerHTML =
-          '<div class="card"><p style="text-align:center;margin:0;color:var(--muted);">No hay resultados con ese filtro. Prueba en "Todo Cabo".</p></div>';
+        feed.innerHTML = '<div class="card"><p style="text-align:center;margin:0;color:var(--muted);">' + (l === "en" ? "No spots match that filter." : "No hay resultados con ese filtro.") + '</p></div>';
         return;
       }
 
-      feed.innerHTML = list
-        .map(function (item) {
-          const v = state.votes[item.id] || { count: 14, liked: false };
-          const zoneName = item.zone === "CSL" ? "Cabo San Lucas" : "San José del Cabo";
-          const safeTitle = item.title.replace(/'/g, "\\'");
-          return (
-            '<article class="card">' +
-            '<div class="card-badges">' +
-            '<span class="badge ' + item.badgeClass + '">' + item.badge + '</span>' +
-            '<span class="badge b-zone">📍 ' + zoneName + '</span>' +
-            '</div>' +
-            '<h3>' + item.title + '</h3>' +
-            '<div class="card-info">' + item.info + '</div>' +
-            '<p>' + item.desc + '</p>' +
-            '<div class="tip-pill">' + item.tip + '</div>' +
-            '<div class="card-btns">' +
-            '<button class="btn-action btn-vote ' + (v.liked ? "active" : "") + '" onclick="toggleVote(\'' + item.id + '\')">🔥 ' + v.count + '</button>' +
-            '<button class="btn-action ' + (item.ctaType === "vip" ? "btn-vip" : "btn-primary") + '" onclick="openGuestlistModal(\'' + safeTitle + '\')">' +
-            (item.ctaType === "vip" ? "🎟️ Guestlist / Mesa" : "📲 Cotizar / Info") +
-            '</button>' +
-            '</div>' +
-            '</article>'
-          );
-        })
-        .join("");
+      feed.innerHTML = list.map(function (item) {
+        const v = state.votes[item.id] || { count: 14, liked: false };
+        const zoneName = item.zone === "CSL" ? "Cabo San Lucas" : "San José del Cabo";
+        const safeTitle = item.title.replace(/'/g, "\\'");
+        const ctaText = item.ctaType === "vip" ? (l === "en" ? "🎟️ Guestlist / VIP" : "🎟️ Guestlist / Mesa") : (l === "en" ? "📲 Info / Book" : "📲 Cotizar / Info");
+        return (
+          '<article class="card">' +
+          '<div class="card-badges">' +
+          '<span class="badge ' + item.badgeClass + '">' + item.badge[l] + '</span>' +
+          '<span class="badge b-zone">📍 ' + zoneName + '</span>' +
+          '</div>' +
+          '<h3>' + item.title + '</h3>' +
+          '<div class="card-info">' + item.info[l] + '</div>' +
+          '<p>' + item.desc[l] + '</p>' +
+          '<div class="tip-pill">' + item.tip[l] + '</div>' +
+          '<div class="card-btns">' +
+          '<button class="btn-action btn-vote ' + (v.liked ? "active" : "") + '" onclick="toggleVote(\'' + item.id + '\')">🔥 ' + v.count + '</button>' +
+          '<button class="btn-action ' + (item.ctaType === "vip" ? "btn-vip" : "btn-primary") + '" onclick="openGuestlistModal(\'' + safeTitle + '\')">' + ctaText + '</button>' +
+          '</div>' +
+          '</article>'
+        );
+      }).join("");
     }
 
     document.getElementById("chips").addEventListener("click", function (e) {
       const chip = e.target.closest(".chip");
       if (!chip) return;
-      document.querySelectorAll(".chip").forEach(function (c) {
-        c.classList.remove("active");
-      });
+      document.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
       chip.classList.add("active");
       state.cat = chip.dataset.cat;
       renderFeed();
     });
 
     function setZone(z, btn) {
-      document.querySelectorAll(".zone-btn").forEach(function (b) {
-        b.classList.remove("active");
-      });
+      document.querySelectorAll(".zone-btn").forEach(function (b) { b.classList.remove("active"); });
       btn.classList.add("active");
       state.zone = z;
       renderFeed();
@@ -998,17 +1076,13 @@
 
     function quickFilter(cat) {
       state.cat = cat;
-      document.querySelectorAll(".chip").forEach(function (c) {
-        c.classList.toggle("active", c.dataset.cat === cat);
-      });
+      document.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("active", c.dataset.cat === cat); });
       document.getElementById("feed").scrollIntoView({ behavior: "smooth" });
       renderFeed();
     }
 
     function navSelect(cat, btn) {
-      document.querySelectorAll(".nav button").forEach(function (b) {
-        b.classList.remove("active");
-      });
+      document.querySelectorAll(".nav button").forEach(function (b) { b.classList.remove("active"); });
       btn.classList.add("active");
       quickFilter(cat);
     }
@@ -1024,22 +1098,13 @@
     }
 
     function closeModals() {
-      document.querySelectorAll(".modal-bg").forEach(function (m) {
-        m.classList.remove("open");
-      });
+      document.querySelectorAll(".modal-bg").forEach(function (m) { m.classList.remove("open"); });
     }
 
     function sendGuestlist() {
       const name = document.getElementById("gName").value.trim() || "Un grupo";
       const pax = document.getElementById("gPax").value.trim() || "2";
-      const msg =
-        "Hola, vengo de loscabos.lol. Quiero info / Guestlist para: *" +
-        state.selectedItem +
-        "*. Nombre: " +
-        name +
-        ", Personas: " +
-        pax +
-        ".";
+      const msg = "Hola, vengo de loscabos.lol. Quiero info / Guestlist para: *" + state.selectedItem + "*. Nombre: " + name + ", Personas: " + pax + ".";
       window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
       closeModals();
     }
@@ -1057,6 +1122,7 @@
     updateLiveBar();
     renderJoke();
     calcFX();
+    calcTip();
     renderFeed();
   </script>
 </body>
